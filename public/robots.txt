@@ -1,2 +1,21 @@
+# Casual anti-mirroring directive for compliant crawlers & offline site copiers
+User-agent: HTTrack
+Disallow: /
+
+User-agent: WebCopier
+Disallow: /
+
+User-agent: Teleport
+Disallow: /
+
+User-agent: SiteSucker
+Disallow: /
+
+User-agent: wget
+Disallow: /
+
+User-agent: ia_archiver
+Disallow: /
+
 User-agent: *
-Allow: /
+Disallow: /
