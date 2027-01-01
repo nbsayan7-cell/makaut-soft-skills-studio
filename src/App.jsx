@@ -2,8 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import {
   BookOpen, Target, Layers, FileText, Zap, ClipboardCheck,
   Volume2, Pause, RotateCcw, Download, ChevronLeft, ChevronRight,
-  AlertCircle, Check, Sparkles, Image as ImageIcon, Film, ZoomIn, ZoomOut, Maximize2, X
+  AlertCircle, Check, Sparkles, Image as ImageIcon, Film, ZoomIn, ZoomOut, Maximize2, X, VolumeX
 } from 'lucide-react';
+import { playClickSound, playToggleSound, setUiSoundEnabled } from './utils/uiSounds';
 import { AnimatePresence, motion } from 'framer-motion';
 import { UNITS } from './data/units';
 import { FULL_STUDY } from './data/fullStudy';
@@ -76,6 +77,7 @@ export default function App() {
   const [ansStyle, setAnsStyle] = useState('simple');
   const [imgZoom, setImgZoom] = useState(1);
   const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [sfxOn, setSfxOn] = useState(true);
   const ttsActiveRef = useRef(false);
 
   useEffect(() => {
@@ -187,7 +189,7 @@ export default function App() {
   };
 
   return (
-    <div className="relative flex min-h-screen w-full flex-col px-3 py-2.5 sm:px-5 lg:h-screen lg:overflow-hidden lg:px-6 lg:py-3">
+    <div className="relative flex min-h-screen w-full flex-col overflow-x-hidden px-3 py-2.5 sm:px-5 lg:h-screen lg:overflow-hidden lg:px-6 lg:py-3">
       <DotGridBg />
 
       {/* Compact Top Studio Bar */}
@@ -207,7 +209,7 @@ export default function App() {
         <Dock
           items={MODES}
           activeId={state.mode}
-          onChange={(mode) => { stopTTS(); setState((s) => ({ ...s, mode })); }}
+          onChange={(mode) => { playClickSound(); stopTTS(); setState((s) => ({ ...s, mode })); }}
         />
 
         <div className="flex items-center gap-2">
@@ -215,7 +217,7 @@ export default function App() {
             {['fast', 'deep'].map((d) => (
               <button
                 key={d}
-                onClick={() => { stopTTS(); setState((s) => ({ ...s, depth: d })); }}
+                onClick={() => { playToggleSound(); stopTTS(); setState((s) => ({ ...s, depth: d })); }}
                 className={`rounded-md px-2.5 py-1 text-xs font-medium capitalize transition-colors ${
                   state.depth === d ? 'bg-white/10 text-zinc-50' : 'text-zinc-400 hover:text-zinc-200'
                 }`}
@@ -224,6 +226,19 @@ export default function App() {
               </button>
             ))}
           </div>
+          <button
+            onClick={() => {
+              const next = !sfxOn;
+              setSfxOn(next);
+              setUiSoundEnabled(next);
+              if (next) playToggleSound();
+            }}
+            title={sfxOn ? 'Mute UI click sounds' : 'Enable UI click sounds'}
+            aria-label={sfxOn ? 'Mute UI click sounds' : 'Enable UI click sounds'}
+            className="rounded-lg bg-white/[0.04] p-1.5 text-zinc-400 hover:bg-white/[0.08] hover:text-zinc-200"
+          >
+            {sfxOn ? <Volume2 className="h-3.5 w-3.5 text-emerald-400" /> : <VolumeX className="h-3.5 w-3.5" />}
+          </button>
           <span className="inline-flex items-center gap-1 rounded-md bg-red-500/10 px-2 py-1 text-xs font-medium text-red-300">
             <AlertCircle className="h-3 w-3" /> {state.mistakes.length}
           </span>
