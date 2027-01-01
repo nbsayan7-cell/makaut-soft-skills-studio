@@ -64,6 +64,7 @@ export default function App() {
 
   const [speed, setSpeed] = useState('1');
   const [speakingIdx, setSpeakingIdx] = useState(-1);
+  const [ttsPaused, setTtsPaused] = useState(false);
   const [checkChoice, setCheckChoice] = useState(null);
   const [revealedIds, setRevealedIds] = useState({});
   const [mockIdx, setMockIdx] = useState(0);
@@ -104,13 +105,23 @@ export default function App() {
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     ttsActiveRef.current = false;
     setSpeakingIdx(-1);
+    setTtsPaused(false);
   };
 
   const speakFrom = (startIdx) => {
     if (!('speechSynthesis' in window)) return alert('Browser speech synthesis is not supported.');
     stopTTS();
     const nodes = Array.from(document.querySelectorAll('[data-tts-idx]'));
-    if (!nodes.length) return;
+    if (!nodes.length) {
+      const mainText = document.querySelector('main')?.innerText?.trim();
+      if (!mainText) return;
+      ttsActiveRef.current = true;
+      const utter = new SpeechSynthesisUtterance(mainText.slice(0, 1800));
+      utter.rate = parseFloat(speed || '1');
+      utter.onend = () => stopTTS();
+      window.speechSynthesis.speak(utter);
+      return;
+    }
     ttsActiveRef.current = true;
     let pos = Math.max(0, Math.min(startIdx, nodes.length - 1));
 
@@ -220,6 +231,8 @@ export default function App() {
             onClick={() => {
               stopTTS();
               localStorage.removeItem(STORE_KEY);
+              setMockAnswers({});
+              setMockIdx(0);
               setState({ unitIdx: 0, step: 1, mode: 'learn', depth: 'fast', src: 'simplified', completed: [], mistakes: [] });
             }}
             className="rounded-lg bg-white/[0.04] px-2.5 py-1 text-xs text-zinc-400 hover:bg-white/[0.08] hover:text-zinc-200"
@@ -243,12 +256,17 @@ export default function App() {
           </button>
           <button
             onClick={() => {
-              if (window.speechSynthesis?.speaking && !window.speechSynthesis.paused) window.speechSynthesis.pause();
-              else if (window.speechSynthesis?.paused) window.speechSynthesis.resume();
+              if (window.speechSynthesis?.speaking && !window.speechSynthesis.paused) {
+                window.speechSynthesis.pause();
+                setTtsPaused(true);
+              } else if (window.speechSynthesis?.paused) {
+                window.speechSynthesis.resume();
+                setTtsPaused(false);
+              }
             }}
             className="inline-flex items-center gap-1 rounded-lg bg-white/[0.04] px-2.5 py-1 text-xs text-zinc-300 hover:bg-white/[0.08]"
           >
-            <Pause className="h-3.5 w-3.5" /> Pause
+            <Pause className="h-3.5 w-3.5" /> {ttsPaused ? 'Resume' : 'Pause'}
           </button>
           <button
             onClick={() => speakFrom(0)}
@@ -947,7 +965,7 @@ export default function App() {
           { label: state.depth === 'fast' ? 'Switch to Deep Mode' : 'Switch to Fast Mode', icon: Zap, onClick: () => setState((s) => ({ ...s, depth: s.depth === 'fast' ? 'deep' : 'fast' })) },
           { label: 'Jump to PYQ 70/70', icon: FileText, onClick: () => setState((s) => ({ ...s, mode: 'pyq' })) },
           { label: 'Download Unit Script', icon: Download, onClick: downloadScript },
-          { label: 'Reset Progress', icon: RotateCcw, onClick: () => { stopTTS(); localStorage.removeItem(STORE_KEY); setState({ unitIdx: 0, step: 1, mode: 'learn', depth: 'fast', src: 'simplified', completed: [], mistakes: [] }); } },
+          { label: 'Reset Progress', icon: RotateCcw, onClick: () => { stopTTS(); localStorage.removeItem(STORE_KEY); setMockAnswers({}); setMockIdx(0); setState({ unitIdx: 0, step: 1, mode: 'learn', depth: 'fast', src: 'simplified', completed: [], mistakes: [] }); } },
         ]}
       />
 
