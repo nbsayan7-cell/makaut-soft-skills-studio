@@ -2,13 +2,15 @@ import { useEffect, useRef, useState } from 'react';
 import {
   BookOpen, Target, Layers, FileText, Zap, ClipboardCheck,
   Volume2, Pause, RotateCcw, Download, ChevronLeft, ChevronRight,
-  AlertCircle, Check, Sparkles, Image as ImageIcon, Film, ZoomIn, ZoomOut, Maximize2, X, VolumeX
+  AlertCircle, Check, Image as ImageIcon, Film, ZoomIn, ZoomOut, Maximize2, X, VolumeX,
+  Search, ShieldCheck, Globe, ExternalLink
 } from 'lucide-react';
 import { playClickSound, playToggleSound, setUiSoundEnabled } from './utils/uiSounds';
 import { AnimatePresence, motion } from 'framer-motion';
 import { UNITS } from './data/units';
 import { FULL_STUDY } from './data/fullStudy';
 import { DETAILED_ANSWERS } from './data/detailedAnswers';
+import { COMMONS_WEB_VISUALS, SOURCE_WEB_REFERENCES } from './data/sourceManifest';
 import { DotGridBg } from './components/reactbits/DotGridBg';
 import { SpotlightCard } from './components/reactbits/SpotlightCard';
 import { AnimatedList } from './components/reactbits/AnimatedList';
@@ -19,15 +21,17 @@ import { ElasticSlider } from './components/reactbits/ElasticSlider';
 import { SpecularButton } from './components/reactbits/SpecularButton';
 import { BorderGlow } from './components/reactbits/BorderGlow';
 import { CardSwap } from './components/reactbits/CardSwap';
-import { AccordionGallery } from './components/reactbits/AccordionGallery';
 import { LiquidDrag } from './components/reactbits/LiquidDrag';
 import { BubbleMenu } from './components/reactbits/BubbleMenu';
-import { BounceCards } from './components/reactbits/BounceCards';
 import { Carousel } from './components/reactbits/Carousel';
 import { Stepper } from './components/reactbits/Stepper';
 import { HoloCard } from './components/reactbits/HoloCard';
 import { DecryptedText } from './components/reactbits/DecryptedText';
 import { MiniVideoPlayer } from './components/MiniVideoPlayer';
+import { PyqBankView } from './components/PyqBankView';
+import { GlobalToolsModal } from './components/GlobalToolsModal';
+import { RevisionView } from './components/RevisionView';
+import { LeadershipChecklist } from './components/LeadershipChecklist';
 
 const STORE_KEY = 'makaut_softskills_studio_v1';
 const MODES = [
@@ -78,7 +82,17 @@ export default function App() {
   const [imgZoom, setImgZoom] = useState(1);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [sfxOn, setSfxOn] = useState(true);
+  const [toolsModal, setToolsModal] = useState({ open: false, tab: 'search' });
+  const [toast, setToast] = useState(null);
   const ttsActiveRef = useRef(false);
+  const pendingJumpRef = useRef(null);
+  const toastTimerRef = useRef(null);
+
+  const showToast = (msg) => {
+    setToast(msg);
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = setTimeout(() => setToast(null), 6500);
+  };
 
   useEffect(() => {
     localStorage.setItem(STORE_KEY, JSON.stringify(state));
@@ -88,20 +102,43 @@ export default function App() {
     setCheckChoice(null);
     setRevealedIds({});
     setMediaTab('image');
-    setStudyTab('overview');
-    setSectionIdx(0);
     setQaIdx(0);
     setImgZoom(1);
     setLightboxOpen(false);
+    if (pendingJumpRef.current) {
+      setStudyTab(pendingJumpRef.current.tab || 'full');
+      setSectionIdx(pendingJumpRef.current.sectionIdx || 0);
+      pendingJumpRef.current = null;
+    } else {
+      setStudyTab('overview');
+      setSectionIdx(0);
+    }
   }, [state.unitIdx, state.step, state.mode]);
 
   useEffect(() => {
-    const onEsc = (e) => {
-      if (e.key === 'Escape') setLightboxOpen(false);
+    const onKey = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setToolsModal({ open: true, tab: 'search' });
+        return;
+      }
+      if (e.key === 'Escape') {
+        setLightboxOpen(false);
+        return;
+      }
+      const tag = document.activeElement?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || toolsModal.open || lightboxOpen) return;
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        setState((s) => ({ ...s, unitIdx: Math.min(UNITS.length - 1, s.unitIdx + 1), step: 1 }));
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        setState((s) => ({ ...s, unitIdx: Math.max(0, s.unitIdx - 1), step: 1 }));
+      }
     };
-    window.addEventListener('keydown', onEsc);
-    return () => window.removeEventListener('keydown', onEsc);
-  }, []);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [toolsModal.open, lightboxOpen]);
 
   const stopTTS = () => {
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
@@ -111,7 +148,10 @@ export default function App() {
   };
 
   const speakFrom = (startIdx) => {
-    if (!('speechSynthesis' in window)) return alert('Browser speech synthesis is not supported.');
+    if (!('speechSynthesis' in window)) {
+      showToast('Browser Speech Synthesis is not available in this browser environment.');
+      return;
+    }
     stopTTS();
     const nodes = Array.from(document.querySelectorAll('[data-tts-idx]'));
     if (!nodes.length) {
@@ -147,7 +187,23 @@ export default function App() {
   };
 
   const u = UNITS[state.unitIdx];
+  const webVisual = COMMONS_WEB_VISUALS[u.id] || null;
+  const unitWebRefs = SOURCE_WEB_REFERENCES.filter((r) => r.unitId === u.id);
   const pct = Math.round((state.completed.length / UNITS.length) * 100);
+
+  const jumpToUnit = (unitId, tab = 'full', secIdx = 0) => {
+    const idx = UNITS.findIndex((x) => x.id === unitId);
+    if (idx === -1) return;
+    stopTTS();
+    pendingJumpRef.current = { tab, sectionIdx: secIdx };
+    if (state.unitIdx === idx && state.step === 1 && state.mode === 'learn') {
+      setStudyTab(tab);
+      setSectionIdx(secIdx);
+      pendingJumpRef.current = null;
+    } else {
+      setState((s) => ({ ...s, unitIdx: idx, step: 1, mode: 'learn' }));
+    }
+  };
 
   const logMistake = (unit) => {
     setState((s) => {
@@ -176,10 +232,14 @@ export default function App() {
     ));
 
   const downloadScript = () => {
-    alert(
-      'Browser Limitation: Built-in Web Speech API plays audio directly to speakers and cannot export MP3/WAV without a server-side TTS service. Downloading the unit script instead.'
+    showToast(
+      `Browser Limitation: Web Speech API plays audio directly to speakers and cannot export MP3/WAV offline. Downloading unit-${u.id}-script.txt (overview + full notes) instead.`
     );
-    const blob = new Blob([`${u.title}\n\n${u.simplified.join('\n')}`], { type: 'text/plain' });
+    const fullText = (FULL_STUDY[u.id] || [])
+      .map((s) => `${s.title}\n${s.html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()}`)
+      .join('\n\n');
+    const content = `${u.title}\n\n--- Overview ---\n${u.simplified.join('\n')}\n\n--- Full Notes ---\n${fullText}`;
+    const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
@@ -194,7 +254,12 @@ export default function App() {
 
       {/* Compact Top Studio Bar */}
       <header className="mb-2.5 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-white/[0.03] px-4 py-2.5 ring-1 ring-white/[0.06] backdrop-blur-md">
-        <div className="flex items-center gap-3">
+        <button
+          type="button"
+          onClick={() => jumpToUnit(1, 'overview', 0)}
+          className="flex items-center gap-3 text-left hover:opacity-90"
+          title="Return to Unit 1 Overview"
+        >
           <span className="rounded-md bg-amber-400/15 px-2 py-0.5 text-xs font-semibold text-amber-300">
             OE-EC506A
           </span>
@@ -204,7 +269,7 @@ export default function App() {
           <span className="hidden text-xs text-zinc-400 xl:inline">
             · <CountUp to={state.completed.length} />/{UNITS.length} Units (<CountUp to={pct} suffix="%" />)
           </span>
-        </div>
+        </button>
 
         <Dock
           items={MODES}
@@ -212,7 +277,25 @@ export default function App() {
           onChange={(mode) => { playClickSound(); stopTTS(); setState((s) => ({ ...s, mode })); }}
         />
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <button
+            type="button"
+            onClick={() => setToolsModal({ open: true, tab: 'search' })}
+            title="Search syllabus, PYQs & notes (Ctrl+K)"
+            className="inline-flex items-center gap-1 rounded-lg bg-white/[0.05] px-2.5 py-1 text-xs text-zinc-200 ring-1 ring-white/[0.08] hover:bg-white/[0.1]"
+          >
+            <Search className="h-3.5 w-3.5 text-amber-300" />
+            <span className="hidden sm:inline">Search</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setToolsModal({ open: true, tab: 'manifest' })}
+            title="Source Coverage Manifest & Visual Attributions"
+            className="inline-flex items-center gap-1 rounded-lg bg-white/[0.05] px-2.5 py-1 text-xs text-emerald-300 ring-1 ring-white/[0.08] hover:bg-white/[0.1]"
+          >
+            <ShieldCheck className="h-3.5 w-3.5" />
+            <span className="hidden sm:inline">Sources</span>
+          </button>
           <div className="inline-flex rounded-lg bg-white/[0.04] p-0.5 ring-1 ring-white/[0.06]">
             {['fast', 'deep'].map((d) => (
               <button
@@ -403,6 +486,7 @@ export default function App() {
                               <span className="font-semibold text-zinc-300">Exam Example: </span>
                               {u.example}
                             </p>
+                            {u.id === 8 && <LeadershipChecklist />}
                           </>
                         )}
                         {studyTab === 'full' && (
@@ -484,18 +568,28 @@ export default function App() {
                         })()}
                       </div>
 
-                      <div className="flex flex-col items-center">
-                        <div className="mb-2 flex w-full flex-wrap items-center justify-between gap-2">
-                          {u.videoId ? (
-                            <div className="inline-flex rounded-lg bg-white/[0.04] p-0.5 ring-1 ring-white/[0.06]">
+                      <div className="flex flex-col items-center gap-2">
+                        <div className="flex w-full flex-wrap items-center justify-between gap-2">
+                          <div className="inline-flex flex-wrap rounded-lg bg-white/[0.04] p-0.5 ring-1 ring-white/[0.06]">
+                            <button
+                              onClick={() => setMediaTab('image')}
+                              className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-xs ${
+                                mediaTab === 'image' ? 'bg-white/10 text-zinc-100' : 'text-zinc-400'
+                              }`}
+                            >
+                              <ImageIcon className="h-3 w-3" /> Infographic
+                            </button>
+                            {webVisual && (
                               <button
-                                onClick={() => setMediaTab('image')}
+                                onClick={() => setMediaTab('web')}
                                 className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-xs ${
-                                  mediaTab === 'image' ? 'bg-white/10 text-zinc-100' : 'text-zinc-400'
+                                  mediaTab === 'web' ? 'bg-sky-500/20 text-sky-300' : 'text-zinc-400'
                                 }`}
                               >
-                                <ImageIcon className="h-3 w-3" /> Infographic
+                                <Globe className="h-3 w-3" /> Web Diagram
                               </button>
+                            )}
+                            {u.videoId && (
                               <button
                                 onClick={() => setMediaTab('video')}
                                 className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-xs ${
@@ -504,10 +598,10 @@ export default function App() {
                               >
                                 <Film className="h-3 w-3" /> Mini Video
                               </button>
-                            </div>
-                          ) : <span />}
+                            )}
+                          </div>
 
-                          {mediaTab === 'image' && u.image && (
+                          {(mediaTab === 'image' || (mediaTab === 'web' && webVisual)) && (
                             <div className="inline-flex items-center gap-1 rounded-lg bg-white/[0.04] p-0.5 ring-1 ring-white/[0.06]">
                               <button
                                 aria-label="Zoom out image"
@@ -537,20 +631,61 @@ export default function App() {
 
                         {mediaTab === 'image' && u.image && (
                           <TiltedCard className="w-full overflow-hidden rounded-xl">
-                            <div className="max-h-[54vh] w-full overflow-auto rounded-xl bg-black/40 ring-1 ring-white/[0.08]">
+                            <div className="max-h-[48vh] w-full overflow-auto rounded-xl bg-black/40 ring-1 ring-white/[0.08]">
                               <img
                                 src={u.image}
                                 alt={u.title}
                                 onClick={() => setLightboxOpen(true)}
                                 style={{ transform: `scale(${imgZoom})`, transformOrigin: 'top center' }}
-                                className="max-h-[54vh] w-full cursor-zoom-in rounded-xl object-contain transition-transform duration-200"
+                                className="max-h-[48vh] w-full cursor-zoom-in rounded-xl object-contain transition-transform duration-200"
                               />
                             </div>
                           </TiltedCard>
                         )}
+                        {mediaTab === 'web' && webVisual && (
+                          <div className="w-full space-y-1.5">
+                            <div className="max-h-[44vh] w-full overflow-auto rounded-xl bg-white/95 p-3 ring-1 ring-white/20">
+                              <img
+                                src={webVisual.localSrc}
+                                alt={webVisual.alt}
+                                onClick={() => setLightboxOpen(true)}
+                                style={{ transform: `scale(${imgZoom})`, transformOrigin: 'top center' }}
+                                className="mx-auto max-h-[38vh] w-full cursor-zoom-in object-contain transition-transform duration-200"
+                              />
+                            </div>
+                            <p className="text-[11px] text-zinc-400">
+                              <span className="font-medium text-zinc-200">{webVisual.title}</span> · Author: {webVisual.author} ·{' '}
+                              <a href={webVisual.licenseUrl} target="_blank" rel="noopener noreferrer" className="text-emerald-300 underline">
+                                {webVisual.license}
+                              </a>{' '}
+                              ·{' '}
+                              <a href={webVisual.commonsUrl} target="_blank" rel="noopener noreferrer" className="text-amber-300 underline">
+                                Wikimedia Commons
+                              </a>
+                            </p>
+                          </div>
+                        )}
                         {mediaTab === 'video' && u.videoId && (
                           <div className="w-full">
                             <MiniVideoPlayer videoId={u.videoId} />
+                          </div>
+                        )}
+
+                        {unitWebRefs.length > 0 && (
+                          <div className="w-full rounded-lg bg-white/[0.025] px-3 py-2 text-[11px] text-zinc-400 ring-1 ring-white/[0.06]">
+                            {unitWebRefs.map((ref) => (
+                              <div key={ref.id} className="flex flex-wrap items-center justify-between gap-1.5">
+                                <span className="text-zinc-300">Source ref: “{ref.placeholderLabel}”</span>
+                                <a
+                                  href={ref.url}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-flex items-center gap-1 text-emerald-300 hover:underline"
+                                >
+                                  {ref.label} <ExternalLink className="h-3 w-3" />
+                                </a>
+                              </div>
+                            ))}
                           </div>
                         )}
                       </div>
@@ -700,7 +835,7 @@ export default function App() {
                 )}
               </div>
 
-              <div className="mt-2.5 flex items-center justify-between pt-2">
+              <div className="mt-2.5 flex items-center justify-between pt-2 pr-14">
                 <button
                   onClick={() => {
                     stopTTS();
@@ -810,95 +945,19 @@ export default function App() {
           )}
 
           {state.mode === 'pyq' && (
-            <Carousel
-              items={UNITS}
-              index={state.unitIdx}
-              onChange={(idx) => setState((s) => ({ ...s, unitIdx: idx }))}
-              renderItem={(unit) => (
-                <div>
-                  <h2 className="mb-2 text-base font-semibold text-zinc-100">
-                    PYQ 70/70 · <DecryptedText text={unit.title} />
-                  </h2>
-                  <div className="space-y-3">
-                    {unit.pyqs.map((p, idx) => {
-                      const key = `bank-${unit.id}-${idx}`;
-                      return (
-                        <SpotlightCard key={key}>
-                          <span className="rounded bg-amber-400/15 px-2 py-0.5 text-[11px] font-medium text-amber-300">
-                            {p.tag}
-                          </span>
-                          <p className="my-1.5 text-sm text-zinc-100">{p.q}</p>
-                          <button
-                            onClick={() => toggleReveal(key)}
-                            className="rounded-lg bg-white/[0.07] px-3 py-1 text-xs font-medium text-zinc-200 hover:bg-white/[0.12]"
-                          >
-                            {revealedIds[key] ? 'Hide Answer' : 'Show 70/70 Answer'}
-                          </button>
-                          {revealedIds[key] && (
-                            <div
-                              className="exam-ans mt-2 rounded-lg bg-emerald-500/[0.06] p-3 text-sm text-zinc-300 ring-1 ring-emerald-500/20"
-                              dangerouslySetInnerHTML={{ __html: p.aHtml }}
-                            />
-                          )}
-                        </SpotlightCard>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
+            <PyqBankView
+              initialUnitId="all"
+              onJumpToUnit={(uid) => jumpToUnit(uid, 'full', 0)}
             />
           )}
 
           {state.mode === 'revision' && (
-            <div className="flex min-h-0 flex-1 flex-col gap-2.5 overflow-y-auto pr-1">
-              <div>
-                <p className="mb-1 text-xs font-medium text-zinc-400">
-                  Visual Accordion Gallery (Hover to expand · Click to jump to unit)
-                </p>
-                <AccordionGallery
-                  items={UNITS}
-                  onSelect={(idx) => setState((s) => ({ ...s, unitIdx: idx, mode: 'learn', step: 1 }))}
-                />
-              </div>
-              <div>
-                <p className="mb-1 text-xs font-medium text-zinc-400">
-                  Very-High Priority Exam Deck (Bounce Cards · Click to jump)
-                </p>
-                <BounceCards
-                  items={UNITS.filter((x) => x.priority === 'Very High')}
-                  onSelect={(unit) => {
-                    const idx = UNITS.findIndex((x) => x.id === unit.id);
-                    if (idx !== -1) setState((s) => ({ ...s, unitIdx: idx, mode: 'learn', step: 1 }));
-                  }}
-                />
-              </div>
-              <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
-              <SpotlightCard>
-                <h3 className="mb-2 text-sm font-semibold text-zinc-200">
-                  Weak Concepts & Mistakes ({state.mistakes.length})
-                </h3>
-                {state.mistakes.length ? (
-                  <ul className="space-y-1.5 text-sm text-zinc-300">
-                    {state.mistakes.map((m) => (
-                      <li key={m.unitId}>• {m.q} → <strong className="text-emerald-300">{m.correct}</strong></li>
-                    ))}
-                  </ul>
-                ) : (
-                  <p className="text-sm text-zinc-500">No mistakes logged yet.</p>
-                )}
-              </SpotlightCard>
-              <SpotlightCard>
-                <h3 className="mb-2 flex items-center gap-1.5 text-sm font-semibold text-amber-400">
-                  <Sparkles className="h-4 w-4" /> 70/70 Answer Writing Strategy
-                </h3>
-                <ul className="space-y-1.5 text-sm text-zinc-300">
-                  <li>• <b>1 Mark:</b> One precise definition or full form.</li>
-                  <li>• <b>5 Marks:</b> Definition + 4–5 explained points + 1 example.</li>
-                  <li>• <b>7–8 / 15 Marks:</b> Attempt every subpart, use headings, <u>underline keywords</u>, and close with a conclusion.</li>
-                </ul>
-              </SpotlightCard>
-              </div>
-            </div>
+            <RevisionView
+              units={UNITS}
+              mistakes={state.mistakes}
+              onJumpUnit={(idx, tab = 'overview') => jumpToUnit(UNITS[idx].id, tab, 0)}
+              onOpenManifest={() => setToolsModal({ open: true, tab: 'manifest' })}
+            />
           )}
 
           {state.mode === 'mock' && (
@@ -906,10 +965,10 @@ export default function App() {
               <div>
                 <div className="mb-3 flex items-center justify-between">
                   <h2 className="text-base font-semibold text-zinc-100">
-                    Mock Test (Section A Pattern) · Question {mockIdx + 1} of 10
+                    Mock Test (1-Mark Rapid Check · All {UNITS.length} Units) · Question {mockIdx + 1} of {UNITS.length}
                   </h2>
-                  <span className="text-sm font-semibold text-emerald-400">
-                    Score: {Object.entries(mockAnswers).filter(([qi, oi]) => oi === UNITS[qi].check.ans).length} / 10
+                  <span className="text-sm font-semibold text-emerald-400 tabular-nums">
+                    Score: {Object.entries(mockAnswers).filter(([qi, oi]) => oi === UNITS[qi]?.check?.ans).length} / {UNITS.length}
                   </span>
                 </div>
                 <SpotlightCard>
@@ -922,6 +981,7 @@ export default function App() {
                       let cls = 'bg-white/[0.03] text-zinc-300 ring-white/[0.08] hover:bg-white/[0.06]';
                       if (done && picked && ok) cls = 'bg-emerald-500/15 text-emerald-200 ring-emerald-500/50';
                       else if (done && picked && !ok) cls = 'bg-red-500/15 text-red-200 ring-red-500/50';
+                      else if (done && ok) cls = 'bg-emerald-500/10 text-emerald-300 ring-emerald-500/30';
                       return (
                         <button
                           key={opt}
@@ -937,9 +997,17 @@ export default function App() {
                       );
                     })}
                   </div>
+                  {mockAnswers[mockIdx] !== undefined && (
+                    <p className="mt-3 text-xs text-zinc-300">
+                      <span className={mockAnswers[mockIdx] === UNITS[mockIdx].check.ans ? 'font-semibold text-emerald-400' : 'font-semibold text-amber-300'}>
+                        {mockAnswers[mockIdx] === UNITS[mockIdx].check.ans ? 'Correct. ' : 'Explanation: '}
+                      </span>
+                      {UNITS[mockIdx].check.why}
+                    </p>
+                  )}
                 </SpotlightCard>
               </div>
-              <div className="flex items-center justify-between pt-2">
+              <div className="flex items-center justify-between pt-2 pr-14">
                 <button
                   disabled={mockIdx === 0}
                   onClick={() => setMockIdx((i) => i - 1)}
@@ -948,11 +1016,11 @@ export default function App() {
                   ← Prev Q
                 </button>
                 <div className="flex flex-wrap gap-1">
-                  {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => (
+                  {UNITS.map((_, i) => (
                     <button
                       key={i}
                       onClick={() => setMockIdx(i)}
-                      className={`h-7 w-7 rounded-md text-xs font-medium ${
+                      className={`h-7 w-7 rounded-md text-xs font-medium tabular-nums ${
                         mockIdx === i ? 'bg-amber-400 text-zinc-950' : 'bg-white/[0.05] text-zinc-300'
                       }`}
                     >
@@ -961,7 +1029,7 @@ export default function App() {
                   ))}
                 </div>
                 <button
-                  disabled={mockIdx === 9}
+                  disabled={mockIdx === UNITS.length - 1}
                   onClick={() => setMockIdx((i) => i + 1)}
                   className="rounded-lg bg-amber-400 px-3 py-1.5 text-xs font-semibold text-zinc-950 disabled:opacity-40"
                 >
@@ -984,9 +1052,43 @@ export default function App() {
         ]}
       />
 
+      {/* Global Search & Source Manifest Modal */}
+      <GlobalToolsModal
+        open={toolsModal.open}
+        initialTab={toolsModal.tab}
+        onClose={() => setToolsModal((m) => ({ ...m, open: false }))}
+        onJumpLesson={(uid, secIdx) => jumpToUnit(uid, 'full', secIdx)}
+        onJumpPyq={(uid) => {
+          const idx = UNITS.findIndex((x) => x.id === uid);
+          setState((s) => ({ ...s, unitIdx: idx >= 0 ? idx : s.unitIdx, mode: 'pyq' }));
+        }}
+      />
+
+      {/* Non-Blocking Notification Toast */}
+      <AnimatePresence>
+        {toast && (
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 16 }}
+            role="status"
+            className="fixed bottom-4 left-4 z-50 flex max-w-md items-start gap-2 rounded-xl bg-zinc-900/95 px-3.5 py-2.5 text-xs text-zinc-200 ring-1 ring-amber-400/40 shadow-xl backdrop-blur-md"
+          >
+            <span className="flex-1 leading-relaxed">{toast}</span>
+            <button
+              aria-label="Dismiss notification"
+              onClick={() => setToast(null)}
+              className="rounded p-0.5 text-zinc-400 hover:text-white"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       {/* Fullscreen Animated Lightbox Modal */}
       <AnimatePresence>
-        {lightboxOpen && u.image && (
+        {lightboxOpen && ((mediaTab === 'web' && webVisual) || u.image) && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -1003,7 +1105,9 @@ export default function App() {
               className="relative flex max-h-[92vh] w-full max-w-6xl flex-col rounded-2xl bg-zinc-950/90 p-3 ring-1 ring-white/15"
             >
               <div className="mb-2 flex items-center justify-between px-2">
-                <span className="text-sm font-medium text-zinc-200">{u.title}</span>
+                <span className="text-sm font-medium text-zinc-200">
+                  {mediaTab === 'web' && webVisual ? webVisual.title : u.title}
+                </span>
                 <div className="flex items-center gap-1.5">
                   <button
                     onClick={() => setImgZoom((z) => Math.max(0.75, +(z - 0.25).toFixed(2)))}
@@ -1029,14 +1133,26 @@ export default function App() {
                   </button>
                 </div>
               </div>
-              <div className="min-h-0 flex-1 overflow-auto rounded-xl bg-black/50 p-2">
+              <div className={`min-h-0 flex-1 overflow-auto rounded-xl p-3 ${mediaTab === 'web' && webVisual ? 'bg-white/95' : 'bg-black/50'}`}>
                 <img
-                  src={u.image}
-                  alt={u.title}
+                  src={mediaTab === 'web' && webVisual ? webVisual.localSrc : u.image}
+                  alt={mediaTab === 'web' && webVisual ? webVisual.alt : u.title}
                   style={{ transform: `scale(${imgZoom})`, transformOrigin: 'top center' }}
                   className="mx-auto max-h-[80vh] w-auto object-contain transition-transform duration-200"
                 />
               </div>
+              {mediaTab === 'web' && webVisual && (
+                <p className="mt-2 px-2 text-xs text-zinc-300">
+                  Author: {webVisual.author} · License:{' '}
+                  <a href={webVisual.licenseUrl} target="_blank" rel="noopener noreferrer" className="text-emerald-300 underline">
+                    {webVisual.license}
+                  </a>{' '}
+                  ·{' '}
+                  <a href={webVisual.commonsUrl} target="_blank" rel="noopener noreferrer" className="text-amber-300 underline">
+                    Wikimedia Commons Source
+                  </a>
+                </p>
+              )}
             </motion.div>
           </motion.div>
         )}

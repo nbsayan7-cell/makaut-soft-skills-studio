@@ -27,7 +27,7 @@ function DockItem({ item, mouseX, isActive, onClick }) {
       }`}
     >
       <Icon className="h-4 w-4" />
-      <span className="pointer-events-none absolute -top-8 whitespace-nowrap rounded-md bg-zinc-900 px-2 py-0.5 text-[11px] font-medium text-zinc-100 opacity-0 ring-1 ring-white/10 transition-opacity group-hover:opacity-100">
+      <span className="pointer-events-none absolute -bottom-8 z-40 whitespace-nowrap rounded-md bg-zinc-900 px-2 py-0.5 text-[11px] font-medium text-zinc-100 opacity-0 ring-1 ring-white/10 transition-opacity group-hover:opacity-100">
         {item.label}
       </span>
     </motion.button>

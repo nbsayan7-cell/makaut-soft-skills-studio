@@ -206,6 +206,31 @@ export const DETAILED_ANSWERS = {
           <li><b>Critical Reasoning, Adaptability & Lifelong Learning:</b> Synthesising feedback and adapting to novel technical challenges.</li>
         </ul>`,
     },
+    {
+      question: '[8 Marks] What Makes a Person Smart? (Dedicated 2025 PYQ Q9(b) Model Answer)',
+      simpleHtml: `<p>Being truly “smart” goes beyond exam marks. A smart person combines clear thinking, emotional awareness and effective daily action across seven core qualities:</p>
+        <ol>
+          <li><b>Clear communication:</b> Listening carefully and expressing ideas simply and respectfully.</li>
+          <li><b>Critical thinking:</b> Analysing facts calmly before jumping to conclusions.</li>
+          <li><b>Emotional awareness:</b> Understanding feelings and staying composed during feedback or setbacks.</li>
+          <li><b>Adaptability:</b> Adjusting smoothly to new tools, teammates or unexpected problems.</li>
+          <li><b>Continuous learning:</b> Treating mistakes as feedback and steadily improving skills.</li>
+          <li><b>Responsible decisions:</b> Weighing pros and cons before acting.</li>
+          <li><b>Goal setting:</b> Breaking big wishes into measurable short-term plans.</li>
+        </ol>
+        <p><b>Example:</b> An engineering student preparing for placements audits weak coding topics, practises 45 minutes daily, seeks faculty feedback politely and stays calm during mock interviews.</p>`,
+      technicalHtml: `<p>In soft skills and workplace psychology, personal effectiveness (“what makes a person smart”) reflects the integration of cognitive clarity, <u>emotional regulation</u>, interpersonal competence and self-directed execution:</p>
+        <ol>
+          <li><b>Communicative Clarity &amp; Active Listening:</b> Minimising transmission noise and adapting explanations to the audience.</li>
+          <li><b>Analytical &amp; Lateral Problem-Solving:</b> Combining logical vertical analysis with unconventional framing.</li>
+          <li><b>Emotional Awareness &amp; Self-Regulation:</b> Exercising Goleman's emotional intelligence under academic or workplace stress.</li>
+          <li><b>Cognitive &amp; Behavioural Adaptability:</b> Recalibrating strategies swiftly when external constraints shift.</li>
+          <li><b>Continuous Metacognitive Learning:</b> Converting formative criticism and failure into deliberate skill acquisition.</li>
+          <li><b>Criteria-Based Decision-Making:</b> Evaluating trade-offs, ethical impact and long-term outcomes objectively.</li>
+          <li><b>Goal-Directed Self-Management:</b> Operationalising aspirations through SMART benchmarks and ethical accountability.</li>
+        </ol>
+        <p><b>Applied Illustration:</b> A final-year student demonstrates all seven qualities by balancing semester project deliverables, responding receptively to code review criticism and adapting preparation milestones ahead of placement drives.</p>`,
+    },
   ],
   6: [
     {
@@ -230,6 +255,21 @@ export const DETAILED_ANSWERS = {
           <li><b>Quadrant III (Urgent, Low Importance — Delegation):</b> Routine coordination tasks.</li>
           <li><b>Quadrant IV (Neither — Elimination):</b> Low-value leisure and passive scrolling.</li>
         </ul>`,
+    },
+    {
+      question: '[5 Marks] Explain the Importance of Time Management and Methods Used to Prioritise Work (Eisenhower, Audit & Planner).',
+      simpleHtml: `<p><b>Time management</b> is planning and prioritising activities so deadlines are met without panic. It reduces avoidable stress, boosts productivity, improves work-life balance and helps achieve goals.</p>
+        <ul>
+          <li><b>5-Step Time Audit:</b> Record daily activities, log duration, spot time wasters (excessive social media, procrastination, interruptions), estimate task needs and revise your schedule.</li>
+          <li><b>Weekly Planner &amp; To-Do List:</b> Assign subjects Mon–Sun (e.g., Monday Self-analysis through Sunday Revision) with concrete daily checkpoints.</li>
+          <li><b>Eisenhower Matrix:</b> Urgent &amp; important (Do now), Important not urgent (Schedule), Urgent less important (Delegate where appropriate), Neither (Reduce or eliminate).</li>
+        </ul>`,
+      technicalHtml: `<p><u>Time management</u> optimises finite temporal capital by aligning effort with goal priority. Three complementary methods operationalise prioritisation:</p>
+        <ol>
+          <li><b>Empirical Time Audit:</b> Tracking actual time allocation to eliminate hidden time sinks such as unplanned multitasking and procrastination.</li>
+          <li><b>Weekly Schedule &amp; Task Decomposition:</b> Mapping all seven weekdays to discrete syllabus domains and actionable daily To-Do items.</li>
+          <li><b>Urgency–Importance Quadrants (Eisenhower Matrix):</b> Executing crises immediately (Q1), protecting preventive study blocks (Q2), delegating routine coordination where appropriate (Q3), and pruning low-return distractions (Q4).</li>
+        </ol>`,
     },
   ],
   7: [
@@ -287,18 +327,39 @@ export const DETAILED_ANSWERS = {
         <p><b>Stress</b> is your body and mind's response to demanding pressure. <b>Eustress</b> is helpful, motivating stress; <b>Distress</b> is harmful overload causing headaches, fatigue, anxiety, irritability, and procrastination. Focus on your <b>Circle of Control</b> (sleep, study) rather than your <b>Circle of Concern</b>.</p>
         <h4>Part B: Yoga as a Way of Life [5 Marks]</h4>
         <ul>
-          <li><b>Asanas:</b> Gentle postures that release muscle tension.</li>
-          <li><b>Breathing (Pranayama) & Meditation:</b> Slow breathing calms nerves and improves focus.</li>
-          <li><b>Routine & Relaxation:</b> Builds a steady daily self-care habit.</li>
+          <li><b>Asanas:</b> Gentle postures that support mobility and release physical tension.</li>
+          <li><b>Breathing &amp; Meditation:</b> Comfortable slow breathing and attention practice encourage relaxation before study.</li>
+          <li><b>Routine &amp; Healthcare Note:</b> Builds a steady self-care habit. Yoga can complement appropriate healthcare when needed, and persistent stress warrants professional support.</li>
         </ul>
         <h4>Part C: Healthy Diet & Emotional Intelligence [5 Marks]</h4>
-        <p>Regular balanced meals stabilise energy, water prevents dehydration fatigue, and limiting excess caffeine prevents jitters and bad sleep. Combine this with <b>Goleman's 5 EI skills</b> (Self-awareness, Self-regulation, Motivation, Empathy, Social skills).</p>`,
+        <p>Regular balanced meals support stable energy, hydration helps prevent dehydration-related discomfort, and limiting excess caffeine helps avoid jitteriness or sleep difficulties. <i>Note:</i> A healthy diet supports coping with stress, although it cannot eliminate stressful circumstances. Combine this with <b>Goleman's 5 EI skills</b> (Self-awareness, Self-regulation, Motivation, Empathy, Social skills).</p>`,
       technicalHtml: `<h4>Part A: Transactional Stress Model (Lazarus & Folkman) [5 Marks]</h4>
         <p><u>Stress</u> reflects a dynamic person-environment transaction where perceived demands tax coping resources—distinguishing adaptive <b>eustress</b> from chronic <b>distress</b> (somatic, affective, and behavioural impairment). Covey's <b>Circle of Control</b> focuses problem-focused coping on controllable variables.</p>
         <h4>Part B: Yogic Psychophysiological Regulation [5 Marks]</h4>
-        <p><b>Asanas</b> alleviate musculoskeletal tension, while <b>pranayama</b> and <b>meditation</b> attenuate sympathetic nervous system arousal, cultivating attentional stability and resilience.</p>
+        <p><b>Asanas</b> alleviate musculoskeletal tension, while <b>pranayama</b> and <b>meditation</b> attenuate sympathetic nervous system arousal, cultivating attentional stability and resilience as a complementary self-care routine alongside professional healthcare when required.</p>
         <h4>Part C: Nutritional Homeostasis & Emotional Intelligence [5 Marks]</h4>
-        <p>Balanced macronutrients and hydration maintain glycaemic and cognitive stability, while moderating caffeine preserves sleep architecture. <b>Goleman's 5-component EI</b> (alongside Ability and Trait models and 1–10 Valence-Arousal scales) strengthens <u>emotional regulation</u>.</p>`,
+        <p>Balanced macronutrients and hydration maintain glycaemic and cognitive stability, while moderating caffeine preserves sleep architecture (a supportive factor rather than a standalone cure for external stressors). <b>Goleman's 5-component EI</b> (alongside Ability, Trait, and illustrative non-diagnostic 1–10 Valence-Arousal scales) strengthens <u>emotional regulation</u>.</p>`,
+    },
+    {
+      question: '[5 Marks] Explain Emotional Intelligence, its Five Components, and Why It Matters with an Example.',
+      simpleHtml: `<p><b>Emotional intelligence (EI)</b> is the ability to recognise, understand and manage your own emotions and respond thoughtfully to others' emotions. <b>EQ</b> refers to scores or measures of EI.</p>
+        <ol>
+          <li><b>Self-awareness:</b> Noticing your feelings (e.g., recognising embarrassment after criticism).</li>
+          <li><b>Self-regulation:</b> Pausing and responding calmly instead of snapping.</li>
+          <li><b>Motivation:</b> Using feedback to improve future performance.</li>
+          <li><b>Empathy:</b> Understanding the evaluator's viewpoint.</li>
+          <li><b>Social skills:</b> Asking politely for constructive tips to improve.</li>
+        </ol>
+        <p><b>Why EI matters:</b> It strengthens communication, teamwork, conflict handling, leadership and 7-step emotional self-regulation. An illustrative 1–10 scale or Valence/Arousal view helps notice emotional intensity (not a clinical diagnosis).</p>`,
+      technicalHtml: `<p><u>Emotional Intelligence</u> (measured conceptually via <b>EQ</b> across <b>Ability</b> [Mayer &amp; Salovey], <b>Trait</b> [Petrides] and <b>Mixed</b> [Goleman] models) integrates intrapersonal regulation with interpersonal attunement across five competencies:</p>
+        <ol>
+          <li><b>Self-Awareness:</b> Real-time identification of affective triggers and subjective valence/arousal states.</li>
+          <li><b>Self-Regulation:</b> Cognitive reappraisal and impulse delay before behavioural expression.</li>
+          <li><b>Internal Motivation:</b> Channelling persistence despite evaluation setbacks.</li>
+          <li><b>Empathy:</b> Accurate perspective-taking of counterparts' concerns.</li>
+          <li><b>Social Skills:</b> Navigating constructive feedback, leadership and conflict de-escalation.</li>
+        </ol>
+        <p><b>Case Illustration:</b> Receiving critical presentation remarks, an emotionally intelligent student identifies defensiveness (self-awareness), breathes steadily (self-regulation), adopts the reviewer's rubric (empathy), thanks them and requests targeted pointers (social skills) to refine the next draft (motivation).</p>`,
     },
   ],
   10: [
@@ -323,6 +384,25 @@ export const DETAILED_ANSWERS = {
         <h4>3. Thomas-Kilmann Conflict Mode Instrument (TKI)</h4>
         <p>Plotted across <i>Assertiveness</i> and <i>Cooperativeness</i>: <b>Avoiding</b> (Lose-Lose), <b>Accommodating</b> (Lose-Win), <b>Competing</b> (Win-Lose), <b>Compromising</b> (distributive concession), and <b>Collaborating</b> (integrative Win-Win) executed via a 7-step mediation protocol.</p>`,
     },
+    {
+      question: '[5 Marks] Explain the Five Approaches to Conflict Resolution (Thomas–Kilmann) with Examples.',
+      simpleHtml: `<p>The <b>Thomas–Kilmann framework</b> outlines five ways people handle conflict, followed by a 7-step mediation flow (identify issue, listen to all, separate facts from assumptions, find shared interests, brainstorm, agree, review):</p>
+        <ul>
+          <li><b>Avoiding:</b> Stepping away temporarily to cool down during a heated discussion.</li>
+          <li><b>Accommodating:</b> Giving priority to a teammate's preferred slide template to preserve harmony.</li>
+          <li><b>Competing:</b> Firmly enforcing an immovable submission deadline when quality is at stake.</li>
+          <li><b>Compromising:</b> Splitting presentation time equally when both members want the lead slot.</li>
+          <li><b>Collaborating:</b> Working together to redesign seminar sections so both presenters highlight their strengths.</li>
+        </ul>`,
+      technicalHtml: `<p>Operationalised across dual axes of <i>Assertiveness</i> and <i>Cooperativeness</i>, the five <b>Thomas–Kilmann conflict-handling modes</b> address incompatible goals systematically:</p>
+        <ol>
+          <li><b>Avoiding (Low Assertiveness, Low Cooperativeness):</b> Strategic deferral when emotions are escalated or the issue is trivial.</li>
+          <li><b>Accommodating (Low Assertiveness, High Cooperativeness):</b> Yielding preferences to maintain relational goodwill.</li>
+          <li><b>Competing (High Assertiveness, Low Cooperativeness):</b> Unilateral directive action required during emergencies or rigid policy deadlines.</li>
+          <li><b>Compromising (Intermediate):</b> Mutual concession such as splitting presentation minutes evenly.</li>
+          <li><b>Collaborating (High Assertiveness, High Cooperativeness):</b> Integrative <u>collaboration</u> aligning overlapping seminar interests via shared role design and rehearsal.</li>
+        </ol>`,
+    },
   ],
   11: [
     {
@@ -332,11 +412,11 @@ export const DETAILED_ANSWERS = {
         <h4>2. Six-Step Decision-Making Process</h4>
         <p><b>1. Identify problem → 2. Set criteria → 3. Generate alternatives → 4. Evaluate positives & negatives → 5. Select & implement → 6. Review results.</b></p>
         <h4>3. Weighing Positives & Negatives + C Coding</h4>
-        <p>Compare options in a table (e.g., Internship A: high learning, long travel vs Internship B: high stipend, short travel). In <b>C programming</b>, decisions use <code>if / else if / else</code> (e.g., <code>marks >= 60</code> First division, <code>>= 40</code> Pass, else Fail).</p>`,
-      technicalHtml: `<h4>1. Rational Decision-Making Model</h4>
+        <p>Compare options in a table (e.g., Internship A: high learning, long travel vs Internship B: high stipend, short travel) or plan 2-day exam revision by focusing on weak high-weight topics. In <b>C programming</b>, decisions use <code>if / else if / else</code> with illustrative thresholds (<code>marks >= 60</code> First division, <code>>= 40</code> Pass, else Fail).</p>`,
+      technicalHtml: `<h4>1. Rational Decision-Making Model (Syllabus Note: Listed as a 2nd Unit V)</h4>
         <p><u>Decision-making</u> is the systematic selection of an optimal alternative under constraints to mitigate uncertainty and maximise resource efficiency: <b>Problem Identification → Criteria Specification → Alternative Generation → Multi-Criteria Evaluation (+/-) → Implementation → Post-hoc Review</b>.</p>
         <h4>2. Quantitative Trade-off Matrix & Algorithmic Branching in C</h4>
-        <p>Weighted comparison matrices (e.g., Internship A vs. B) formalise trade-offs, while C implements deterministic conditional control flow via <code>if / else if / else</code> branching predicates.</p>`,
+        <p>Weighted comparison matrices (e.g., Internship A vs. B and two-day exam triage) formalise trade-offs, while C implements deterministic conditional control flow via <code>if / else if / else</code> branching predicates using illustrative threshold rules.</p>`,
     },
   ],
   12: [

@@ -12,19 +12,97 @@
 }
 
 .exam-ans h4 {
-  margin: 0.75rem 0 0.25rem;
+  margin: 0.9rem 0 0.35rem;
   font-size: 0.875rem;
   font-weight: 600;
   color: #34d399;
+  letter-spacing: -0.01em;
+}
+.exam-ans h5 {
+  margin: 0.65rem 0 0.25rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #fbbf24;
+}
+.exam-ans p {
+  margin-bottom: 0.45rem;
+  color: #d4d4d8;
+  line-height: 1.6;
 }
 .exam-ans ul {
-  margin: 0.25rem 0 0.5rem 1.25rem;
+  margin: 0.3rem 0 0.6rem 1.25rem;
   list-style-type: disc;
 }
+.exam-ans ol {
+  margin: 0.3rem 0 0.6rem 1.25rem;
+  list-style-type: decimal;
+}
 .exam-ans li {
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.3rem;
+  color: #d4d4d8;
+  line-height: 1.55;
 }
 .exam-ans u {
   text-decoration-color: #f59e0b;
   text-underline-offset: 3px;
+}
+.exam-ans .table-wrap {
+  margin: 0.65rem 0;
+  overflow-x: auto;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 0.75rem;
+  background: rgba(24, 24, 27, 0.6);
+}
+.exam-ans table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+.exam-ans th {
+  padding: 0.55rem 0.75rem;
+  background: rgba(16, 185, 129, 0.1);
+  color: #a7f3d0;
+  font-weight: 600;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  white-space: nowrap;
+}
+.exam-ans td {
+  padding: 0.5rem 0.75rem;
+  color: #e4e4e7;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  vertical-align: top;
+}
+.exam-ans tr:last-child td {
+  border-bottom: none;
+}
+.exam-ans pre {
+  margin: 0.6rem 0;
+  padding: 0.75rem 0.9rem;
+  border-radius: 0.75rem;
+  background: #09090b;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow-x: auto;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: #a7f3d0;
+}
+.exam-ans .note-callout {
+  margin: 0.55rem 0;
+  padding: 0.6rem 0.8rem;
+  border-radius: 0.65rem;
+  background: rgba(255, 255, 255, 0.035);
+  border-left: 3px solid #10b981;
+  font-size: 0.8125rem;
+  color: #e4e4e7;
+}
+.exam-ans .note-callout.warn {
+  border-left-color: #f59e0b;
+  background: rgba(245, 158, 11, 0.06);
+}
+.exam-ans a {
+  color: #34d399;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }

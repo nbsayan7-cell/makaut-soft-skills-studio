@@ -22,7 +22,7 @@ export function Carousel({ items, index, onChange, renderItem }) {
         </AnimatePresence>
       </div>
 
-      <div className="mt-2 flex items-center justify-between pt-2">
+      <div className="mt-2 flex items-center justify-between pt-2 pr-16">
         <button
           onClick={prev}
           className="inline-flex items-center gap-1 rounded-lg bg-white/[0.05] px-3 py-1.5 text-xs text-zinc-200 hover:bg-white/10"

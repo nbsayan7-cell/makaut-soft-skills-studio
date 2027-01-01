@@ -1,0 +1,253 @@
+// Canonical provenance, exam pattern, revision assets, external references,
+// open-licensed Wikimedia Commons diagram attributions, and full source-to-page coverage manifest.
+
+export const SHARED_CONVERSATION_URL = 'https://chatgpt.com/s/cx_6b37def624388191aec55b4af80afdee';
+
+export const SOURCE_PDFS = [
+  {
+    id: 'pdf-2025-oe-ec506a',
+    paperCode: 'OE-EC506A',
+    upid: '005659',
+    year: '2025',
+    academicSession: '2024–2025',
+    subject: 'Soft Skill and Interpersonal Communication (B.Tech ECE 5th Sem)',
+    fileName: 'btech-ec-5-sem-soft-skill-and-interpersonal-communication-oe-ec506a-2025.pdf',
+    relevance: 'Directly relevant to your syllabus (12 Group A, 5 Group B, 5 Group C questions verified against scanned PDF).',
+    fullMarks: 70,
+    durationHours: 3,
+  },
+  {
+    id: 'pdf-2026-hm-hu501',
+    paperCode: 'HM-HU501',
+    upid: '005581',
+    year: '2026',
+    academicSession: '2025–2026',
+    subject: 'Humanities I — Effective Technical Communication (B.Tech 5th Sem)',
+    fileName: 'btech-hm-hu-5-sem-humanities-1-effective-technical-communication-hm-hu501-2026.pdf',
+    relevance: 'Separate subject containing 3 overlapping Group A questions (1(VI) dinner table etiquette, 1(IX) self-esteem, 1(XII) decision making).',
+    fullMarks: 70,
+    durationHours: 3,
+  },
+];
+
+export const EXAM_PATTERN = {
+  totalMarks: 70,
+  durationHours: 3,
+  sections: [
+    { group: 'Group A', type: 'Answer any 10 very short questions', formula: '10 × 1 = 10', marks: 10 },
+    { group: 'Group B', type: 'Answer any 3 short questions', formula: '3 × 5 = 15', marks: 15 },
+    { group: 'Group C', type: 'Answer any 3 long questions (often 5+5+5 or 7+8 subparts)', formula: '3 × 15 = 45', marks: 45 },
+  ],
+  answerGuide: [
+    { marks: '1 mark', rule: 'One precise definition or full form.' },
+    { marks: '5 marks', rule: 'Definition, 4–5 explained points, one example.' },
+    { marks: '7–8 marks', rule: 'Definition, relevant framework, 5–7 explained points, example and conclusion.' },
+    { marks: '15 marks', rule: 'Attempt every subpart. Use headings, technical terms and relevant examples.' },
+  ],
+  keywordsToUnderline: [
+    'self-awareness',
+    'intrinsic motivation',
+    'active listening',
+    'emotional regulation',
+    'collaboration',
+    'decision-making',
+  ],
+};
+
+// All 7 outbound reference URLs present in the ChatGPT exam guide,
+// paired with reuse status notes and inline codex:shared-image-unavailable disclosures.
+export const SOURCE_WEB_REFERENCES = [
+  {
+    id: 'ref-1-swot',
+    unitId: 1,
+    section: 'Unit I — 2. SWOT Analysis',
+    label: 'University of Minnesota — SWOT Analysis',
+    url: 'https://latisstrategy.umn.edu/swot-analysis',
+    placeholderLabel: 'Student SWOT analysis diagram',
+    placeholderStatus: 'codex:shared-image-unavailable in shared ChatGPT thread; paired locally with CC BY-SA Wikimedia Commons diagram & complete 4-row framework table.',
+  },
+  {
+    id: 'ref-2-lateral',
+    unitId: 2,
+    section: 'Unit II — 3. Lateral Thinking',
+    label: 'Web visual reference — Vertical & Lateral Thinking (Collidu)',
+    url: 'https://www.collidu.com/presentation-vertical-and-lateral-thinking',
+    placeholderLabel: 'Vertical and lateral thinking comparison',
+    placeholderStatus: 'codex:shared-image-unavailable in shared ChatGPT thread; external site prohibits scraping/redistribution, so original link & complete comparison table are provided alongside generated infographic.',
+  },
+  {
+    id: 'ref-3-smart',
+    unitId: 5,
+    section: 'Unit V — 3. SMART Goals',
+    label: 'Web visual reference — SMART Goals Template (HMH)',
+    url: 'https://www.hmhco.com/blog/instructional-coaching-plan-template',
+    placeholderLabel: 'SMART goals framework',
+    placeholderStatus: 'codex:shared-image-unavailable in shared ChatGPT thread; paired locally with CC BY-SA Wikimedia Commons SMART goals diagram & 5-row SMART table.',
+  },
+  {
+    id: 'ref-4-eisenhower',
+    unitId: 6,
+    section: 'Unit VI — 6. Prioritising Work',
+    label: 'Web visual reference — Urgent vs Important (The Living Planner)',
+    url: 'https://thelivingplanner.com/the-difference-between-urgent-and-important/',
+    placeholderLabel: 'Eisenhower Matrix',
+    placeholderStatus: 'codex:shared-image-unavailable in shared ChatGPT thread; paired locally with CC BY-SA Wikimedia Commons Eisenhower Matrix diagram & 4-quadrant table.',
+  },
+  {
+    id: 'ref-5-control',
+    unitId: 9,
+    section: 'Unit IX — 7. Circle of Control',
+    label: 'Web visual reference — Coaching Through Uncertainty (Attuned)',
+    url: 'https://www.attuned.ai/jp-blog/how-to-coach-through-uncertainty-and-overwhelm/',
+    placeholderLabel: 'Circle of control and influence',
+    placeholderStatus: 'codex:shared-image-unavailable in shared ChatGPT thread; external blog visual is linked directly while Control/Influence/Concern rings & exam example are detailed in text.',
+  },
+  {
+    id: 'ref-6-ei',
+    unitId: 9,
+    section: 'Unit IX / EI — 11. Components of Emotional Intelligence',
+    label: 'Web visual reference — Daniel Goleman 5 Components (EmpoCorp)',
+    url: 'https://www.empocorp.com/business/daniel-goleman-five-components-of-emotional-intelligence.html',
+    placeholderLabel: 'Five components of emotional intelligence',
+    placeholderStatus: 'codex:shared-image-unavailable in shared ChatGPT thread; paired locally with CC BY-SA Wikimedia Commons EI Model diagram (Mayer-Salovey-Caruso 4-branch companion) + complete Goleman 5-component text & presentation criticism example.',
+  },
+  {
+    id: 'ref-7-decision',
+    unitId: 11,
+    section: 'Decision Making (2nd Unit V / Unit XI) — 3. Decision-Making Process',
+    label: 'Web visual reference — Chapter 4 Problem Solving & Decision Making (Quizlet)',
+    url: 'https://quizlet.com/831062209/ba-304-chapter-4-creative-problem-solving-and-decision-making-flash-cards/',
+    placeholderLabel: 'Six-step decision-making model',
+    placeholderStatus: 'codex:shared-image-unavailable in shared ChatGPT thread; paired locally with CC BY-SA Wikimedia Commons OODA Decision Cycle diagram & complete 6-step rational decision model + Internship table.',
+  },
+];
+
+// Open-licensed Wikimedia Commons diagrams bundled locally in public/assets/web/
+export const COMMONS_WEB_VISUALS = {
+  1: {
+    localSrc: './assets/web/swot-en.svg',
+    title: 'SWOT Analysis Diagram (Strengths, Weaknesses, Opportunities, Threats)',
+    alt: 'SWOT analysis matrix separating Internal Helpful (Strengths) and Harmful (Weaknesses) factors from External Helpful (Opportunities) and Harmful (Threats) factors',
+    author: 'Xhienne (derived from SWOT pt.svg)',
+    license: 'CC BY-SA 2.5',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.5',
+    commonsUrl: 'https://commons.wikimedia.org/wiki/File:SWOT_en.svg',
+    lightSurface: true,
+    refIndex: 0,
+  },
+  5: {
+    localSrc: './assets/web/smart-goals.png',
+    title: 'SMART Goals Visual Framework (Specific, Measurable, Attainable, Relevant, Time-Based)',
+    alt: 'Five vertical banners for S (Specific), M (Measurable), A (Attainable), R (Relevant), and T (Time Based) goal-setting criteria',
+    author: 'Dungdm93',
+    license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+    commonsUrl: 'https://commons.wikimedia.org/wiki/File:SMART-goals.png',
+    lightSurface: true,
+    refIndex: 2,
+  },
+  6: {
+    localSrc: './assets/web/eisenhower-matrix.svg',
+    title: 'Eisenhower Matrix (Urgent vs Important Prioritisation)',
+    alt: '2x2 matrix mapping Urgent vs Not Urgent against Important vs Not Important: Do first, Schedule, Delegate, and Eliminate/Reduce',
+    author: 'Cmglee',
+    license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+    commonsUrl: 'https://commons.wikimedia.org/wiki/File:Eisenhower_matrix.svg',
+    lightSurface: true,
+    refIndex: 3,
+  },
+  7: {
+    localSrc: './assets/web/shannon-communication.svg',
+    title: 'Interpersonal Communication System Model (Sender, Message, Channel, Noise, Receiver)',
+    alt: 'Linear communication flow diagram showing Information Source, Transmitter, Channel with Noise Source, Receiver, and Destination',
+    author: 'Wanderingstan & Stannered',
+    license: 'Public domain',
+    licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+    commonsUrl: 'https://commons.wikimedia.org/wiki/File:Shannon_communication_system.svg',
+    lightSurface: true,
+    refIndex: null,
+  },
+  9: {
+    localSrc: './assets/web/ei-model.png',
+    title: 'Four-Branch Emotional Intelligence Model (Companion to Goleman 5 Components)',
+    alt: 'Diagram illustrating Perceiving Emotion, Using Emotion, Understanding Emotion, and Managing Emotion in Emotional Intelligence',
+    author: 'U103189',
+    license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+    commonsUrl: 'https://commons.wikimedia.org/wiki/File:Model_of_emotional_intelligence.png',
+    lightSurface: true,
+    refIndex: 5,
+  },
+  11: {
+    localSrc: './assets/web/ooda-loop.svg',
+    title: 'OODA Decision Cycle (Observe, Orient, Decide, Act — Companion to 6-Step Model)',
+    alt: 'Iterative four-quadrant decision loop connecting Observe, Orient, Decide, and Act for structured decision-making under constraints',
+    author: 'Thomasbcox23',
+    license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+    commonsUrl: 'https://commons.wikimedia.org/wiki/File:OODA_Loop_(Simple).svg',
+    lightSurface: true,
+    refIndex: 6,
+  },
+};
+
+export const REVISION_PRIORITY_LIST = [
+  { priority: 'Very high', topic: 'SMART goals', unitId: 5 },
+  { priority: 'Very high', topic: 'Stress, yoga and diet', unitId: 9 },
+  { priority: 'Very high', topic: 'Motivation, motives and motivators', unitId: 4 },
+  { priority: 'Very high', topic: 'Teamwork and interpersonal skills', unitId: 7 },
+  { priority: 'Very high', topic: 'Leadership skills and failures', unitId: 8 },
+  { priority: 'High', topic: 'Self-esteem and confidence', unitId: 1 },
+  { priority: 'High', topic: 'Creativity and lateral thinking', unitId: 2 },
+  { priority: 'High', topic: 'Attitude characteristics and ABC model', unitId: 3 },
+  { priority: 'High', topic: 'Conflict levels and approaches', unitId: 10 },
+  { priority: 'High', topic: 'Emotional intelligence', unitId: 9 },
+  { priority: 'High', topic: 'SWOT analysis', unitId: 1 },
+  { priority: 'High', topic: 'Time management', unitId: 6 },
+  { priority: 'High', topic: 'Decision-making process', unitId: 11 },
+];
+
+export const TWO_HOUR_REVISION_PLAN = [
+  { interval: '0–15 min', focus: 'Self-analysis, SWOT, confidence, esteem', unitId: 1 },
+  { interval: '15–30 min', focus: 'Creativity and attitude', unitId: 2 },
+  { interval: '30–45 min', focus: 'Motivation and SMART goals', unitId: 5 },
+  { interval: '45–60 min', focus: 'Time management and decision-making', unitId: 6 },
+  { interval: '60–80 min', focus: 'Interpersonal skills, teamwork, leadership', unitId: 7 },
+  { interval: '80–100 min', focus: 'Stress and emotional intelligence', unitId: 9 },
+  { interval: '100–110 min', focus: 'Conflict resolution', unitId: 10 },
+  { interval: '110–120 min', focus: 'Revise actual PYQs and definitions', unitId: 12 },
+];
+
+export const FINAL_MEMORY_LIST = [
+  { key: 'SWOT', unitId: 1, expansion: 'Strengths, Weaknesses, Opportunities, Threats.' },
+  { key: 'SMART', unitId: 5, expansion: 'Specific, Measurable, Achievable, Relevant, Time-bound.' },
+  { key: 'ABC attitude', unitId: 3, expansion: 'Affective, Behavioural, Cognitive.' },
+  { key: 'EI', unitId: 9, expansion: 'Self-awareness, self-regulation, motivation, empathy, social skills.' },
+  { key: 'Motivation', unitId: 4, expansion: 'Intrinsic and extrinsic.' },
+  { key: 'Conflict styles', unitId: 10, expansion: 'Avoiding, accommodating, competing, compromising, collaborating.' },
+  { key: 'Decision-making', unitId: 11, expansion: 'Identify, set criteria, generate, evaluate, implement, review.' },
+];
+
+// Full Source-to-Page Coverage Manifest mapping every span of the shared ChatGPT guide
+// and both uploaded PDFs to rendered modules, views, and verification keys.
+export const COVERAGE_MANIFEST = [
+  { id: 'SRC-OV-01', sourceSection: 'Exam Pattern & Answer-Writing Guide (70M/3H, 1/5/7-8/15M, Keywords)', unitId: 12, targetView: 'Full Unit Study (Unit 12) · PYQ Bank Header · Source Archive', requiredTokens: ['10 × 1 = 10', '3 × 5 = 15', '3 × 15 = 45', 'self-awareness', 'emotional regulation'] },
+  { id: 'SRC-U01-01', sourceSection: 'Unit I §1–4 Self Analysis, SWOT Table, Engineering Example, Who Am I, 7 Attributes', unitId: 1, targetView: 'Full Unit Study (Unit 1) · 5–15M Q&As · Commons SWOT Diagram', requiredTokens: ['Self-analysis', 'procrastination', 'Who am I', 'Perseverance'] },
+  { id: 'SRC-U01-02', sourceSection: 'Unit I §5–6 Self-Confidence, Self-Esteem States, 7 Strategies, Confidence vs Esteem Table', unitId: 1, targetView: 'Full Unit Study (Unit 1) · PYQ Bank (2025 1(I), 2025 B-Q3, 2026 1(IX))', requiredTokens: ['Healthy self-esteem', 'Inflated or fragile self-esteem', 'deserve respect even if I make a mistake'] },
+  { id: 'SRC-U02-01', sourceSection: 'Unit II §1–4 Creativity, 6 Features, Componential Model, Out-of-the-Box, Lateral vs Vertical, Library Example, Attitude Impact', unitId: 2, targetView: 'Full Unit Study (Unit 2) · PYQ Bank (2025 1(II), 1(XI), 1(XII), B-Q4)', requiredTokens: ['Edward de Bono', 'digital attendance', 'automatic lighting', 'crowded'] },
+  { id: 'SRC-U03-01', sourceSection: 'Unit III §1–6 Attitude, ABC Model Table, 6 Characteristics, 7 Factors, Pos vs Neg, 4 Challenges Table, 5 Etiquettes, 2026 Dinner Table PYQ', unitId: 3, targetView: 'Full Unit Study (Unit 3) · PYQ Bank (2025 1(III), 1(X), B-Q5, 2026 1(VI))', requiredTokens: ['Affective', 'Critical feedback', 'Dinner table etiquette'] },
+  { id: 'SRC-U04-01', sourceSection: 'Unit IV §1–6 Motivation, 7 Factors, Intrinsic vs Extrinsic Table, Self-Talk, Motives & 3 Types, 6 Principles, 2025 Q8 Model Answer', unitId: 4, targetView: 'Full Unit Study (Unit 4) · 5–15M Q&As · PYQ Bank (2025 1(IV), C-Q8)', requiredTokens: ['Intrinsic motivators', 'Biological motives', 'Constructive self-talk'] },
+  { id: 'SRC-U05-01', sourceSection: 'Unit V §1–5 Goal Setting, Wish List, SMART Goals (30 C problems / 30 days / 45 min), Blueprint 8 Steps, Short/Long/Lifetime, Q9(a)+Q9(b) "Smart Person"', unitId: 5, targetView: 'Full Unit Study (Unit 5) · 5–15M Q&As · PYQ Bank (2025 B-Q6, C-Q9) · Commons SMART Diagram', requiredTokens: ['30 beginner C programming problems', 'blueprint for success', 'Qualities of a smart person'] },
+  { id: 'SRC-U06-01', sourceSection: 'Unit VI §1–6 Time Management, Value of Time, 5 Time Wasters & 5-Step Audit, 7-Day Weekly Planner Table, To-Do List, Eisenhower Matrix 4 Categories', unitId: 6, targetView: 'Full Unit Study (Unit 6) · 5–15M Q&As · PYQ Bank (2025 1(V)) · Commons Eisenhower SVG', requiredTokens: ['Monday', 'Sunday', 'Eisenhower Matrix', 'Delegate where appropriate'] },
+  { id: 'SRC-U07-01', sourceSection: 'Unit VII §1–8 Interpersonal Skills, 6 Comm Elements (+Noise), Gratitude, Leadership/Networking/Teamwork, Missed-Deadline Situation, Teamwork 4 Dimensions, 2025 Q10(a) & Q10(b)', unitId: 7, targetView: 'Full Unit Study (Unit 7) · 5–15M Q&As · PYQ Bank (2025 1(VI), C-Q10) · Shannon Domain SVG', requiredTokens: ['Noise', 'missed deadline', 'cleanliness programme', 'Educationally'] },
+  { id: 'SRC-U08-01', sourceSection: 'Unit VIII §1–6 Leadership, 9 Skills, Autocratic/Democratic/Laissez-faire Table, 5 Assessments & 1–5 Checklist, 8 Causes of Failure (Q11a), 8 Displays of Leadership (Q11b)', unitId: 8, targetView: 'Full Unit Study (Unit 8) · 5–15M Q&As · Interactive Checklist · PYQ Bank (2025 1(VII), C-Q11)', requiredTokens: ['Laissez-faire', '360-degree feedback', 'Favouritism', 'seminar group'] },
+  { id: 'SRC-U09-01', sourceSection: 'Unit IX §1–15 Stress (Eustress/Distress, 7 Causes, 3-Col Impact Table, 7 Management Methods, Yoga Q7b, Diet Q7c, Circle of Control, Busters) & EI (Goleman 5 + Criticism Example, 3 Models, 1–10 Scale & Valence/Arousal, 7 Steps)', unitId: 9, targetView: 'Full Unit Study (Unit 9) · 5–15M Q&As · PYQ Bank (2025 1(VIII), C-Q7) · Commons EI PNG', requiredTokens: ['Eustress', 'Petrides', 'jitteriness', 'illustrative, not a diagnostic standard', 'Valence'] },
+  { id: 'SRC-U10-01', sourceSection: 'Unit X §1–5 Conflict Resolution, 8 Reasons, 5 Levels w/ Examples (2025 B-Q2), Thomas–Kilmann 5-Style Table, 7 Steps, Seminar Presentation Case Study', unitId: 10, targetView: 'Full Unit Study (Unit 10) · 5–15M Q&As · PYQ Bank (2025 1(IX), B-Q2)', requiredTokens: ['Intrapersonal', 'Thomas–Kilmann', 'Accommodating', 'same part of a seminar'] },
+  { id: 'SRC-U11-01', sourceSection: 'Decision Making (2nd Unit V -> Unit XI) §1–6 Definition, 6 Importance, 6 Steps, Internship A vs B Table, Two-Day Exam Example, C if/else if/else Program', unitId: 11, targetView: 'Full Unit Study (Unit 11) · 5–15M Q&As · PYQ Bank (2026 1(XII)) · Commons OODA SVG', requiredTokens: ['second Unit V', 'Internship A', 'int marks = 75', 'First division'] },
+  { id: 'SRC-PYQ-2025', sourceSection: '2025 OE-EC506A Full Paper (12 Group A + 5 Group B + 5 Group C Questions + Provenance + Model Solutions)', unitId: 12, targetView: 'PYQ Bank Mode · Revision Mode · Full Unit Study (Unit 12)', requiredTokens: ['What makes a person smart', 'How does teamwork affect society socially', 'Analyse yoga as a way of life'] },
+  { id: 'SRC-PYQ-2026', sourceSection: '2026 HM-HU501 Overlapping Questions (1(VI) Dinner table etiquette, 1(IX) Self-esteem, 1(XII) Decision making)', unitId: 12, targetView: 'PYQ Bank Mode (HM-HU501 filter) · Units 1, 3, 11 · Source Archive', requiredTokens: ['HM-HU501', 'dinner table etiquette', 'chewing with the mouth closed'] },
+  { id: 'SRC-EXTRA-25', sourceSection: 'Extra Practice Questions (10 × 1M, 9 × 5M, 6 × 15M) + Model Solutions/Linked Units', unitId: 12, targetView: 'PYQ & Practice Bank · Unit 12 Full Study', requiredTokens: ['Expand SWOT', 'Explain the Eisenhower Matrix', 'conflict resolution and decision-making using a case study'] },
+  { id: 'SRC-REV-PLAN', sourceSection: '13-Topic Priority Table, 2-Hour 8-Interval Schedule, 7-Framework Final Memory List & Strategy', unitId: 12, targetView: 'Rapid Revision Mode · Unit 12 Full Study', requiredTokens: ['It cannot predict the next paper', '0–15 min', '110–120 min', 'Decision-making — Identify'] },
+  { id: 'SRC-REF-ALL', sourceSection: 'All 7 ChatGPT Web Reference URLs, 7 Inline Unavailable Placeholders, 2 Uploaded PDF Asset Metadata', unitId: 12, targetView: 'Source Archive · Visual Panels', requiredTokens: ['latisstrategy.umn.edu', 'collidu.com', 'hmhco.com', 'thelivingplanner.com', 'attuned.ai', 'empocorp.com', 'quizlet.com'] },
+];

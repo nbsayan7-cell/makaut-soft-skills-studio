@@ -44,7 +44,7 @@ export const UNITS = [
         aHtml: `<p>The three states of <u>self-esteem</u> are: (1) <b>Healthy self-esteem</b>, (2) <b>Low self-esteem</b>, and (3) <b>Inflated or fragile self-esteem</b>.</p>`,
       },
       {
-        tag: '2026 HM-HU501 · 1M',
+        tag: '2026 HM-HU501 Overlap · 1M',
         q: 'What do you mean by self-esteem?',
         aHtml: `<p><u>Self-esteem</u> is the overall evaluation of one's own worth, value, and self-respect.</p>`,
       },
@@ -154,7 +154,7 @@ export const UNITS = [
       'ABC Model: Affective (feelings), Behavioural (actions/intentions), Cognitive (beliefs).',
       'Characteristics (2025 PYQ 5M): Learned, Evaluative, Relatively stable, Changeable, Object-specific, Influences behaviour.',
       'Factors & Lessons: Family, Education, Peer group, Culture, Experience, Media, Personality. Challenges: exam failure -> practise weak topics; critical feedback -> improve behaviour.',
-      'Etiquette (2026 PYQ 1M): Professional, Email, Meeting, Dining (polite manners, utensils, chewing with mouth closed, respecting diners), Digital.',
+      'Etiquette (2026 HM-HU501 Overlap · 1M): Professional, Email, Meeting, Dining (polite manners, utensils, chewing with mouth closed, respecting diners), Digital.',
     ],
     analogy: "Attitude is your mind's default camera filter - it tints every situation before you react.",
     example: "Responding to critical feedback by asking 'What can I improve?' instead of getting defensive.",
@@ -198,9 +198,9 @@ export const UNITS = [
         <h4>Conclusion</h4><p>Understanding these traits helps students replace negative habits with a <u>constructive attitude</u>.</p>`,
       },
       {
-        tag: '2026 PYQ · 1M',
-        q: 'Explain dinner table etiquette.',
-        aHtml: `<p><u>Dinner table etiquette</u> refers to polite dining manners, including using utensils appropriately, chewing with the mouth closed, and showing respect to fellow diners.</p>`,
+        tag: '2026 HM-HU501 Overlap · 1M',
+        q: 'Explain dinner table etiquette?',
+        aHtml: `<p><u>Dinner table etiquette</u> means following polite dining manners, including using utensils appropriately, chewing with the mouth closed, and respecting fellow diners.</p>`,
       },
     ],
     flashcard: {
@@ -499,14 +499,14 @@ export const UNITS = [
     simplified: [
       'Eustress is helpful stress; Distress is harmful overload causing physical, emotional, and behavioural impacts.',
       'Focus on your Circle of Control (sleep, study, breathing) instead of your Circle of Concern; use Stress Busters like walking, music, and hobbies.',
-      'Yoga (asanas, breathing, meditation) and a healthy diet (regular meals, hydration, low caffeine) reduce stress.',
-      "Goleman's 5 EI components (Self-awareness, Self-regulation, Motivation, Empathy, Social skills) and Emotion Scales (1-10 intensity; Valence & Arousal) help manage emotions.",
+      'Yoga (asanas, breathing, meditation) and a healthy diet (regular meals, hydration, low caffeine) support coping with stress alongside professional support if needed.',
+      "Goleman's 5 EI components (Self-awareness, Self-regulation, Motivation, Empathy, Social skills) and Emotion Scales (illustrative 1-10 non-diagnostic intensity; Valence & Arousal) help manage emotions.",
     ],
     original: [
-      'Stress & Impacts: Physical (headache, fatigue, sleep), Emotional (irritability, anxiety), Behavioural (procrastination, withdrawal). Circle of Control vs Influence vs Concern.',
-      'Yoga & Stress (2025 PYQ 5M): Asanas, Breathing practices, Meditation, Routine, Relaxation. Healthy Diet (2025 PYQ 5M): Regular meals, balanced nutrition, hydration, limiting excess caffeine.',
+      'Stress & Impacts: Physical (headache, fatigue, sleep), Emotional (irritability, anxiety), Behavioural (procrastination, withdrawal). Seek professional support if stress persists. Circle of Control vs Influence vs Concern.',
+      'Yoga & Stress (2025 PYQ 5M): Asanas, Breathing practices, Meditation, Routine, Relaxation (complements appropriate healthcare). Healthy Diet (2025 PYQ 5M): Regular meals, balanced nutrition, hydration, limiting excess caffeine (supports coping though it cannot eliminate stressful circumstances).',
       'EI & EQ: Recognising, understanding, managing own emotions & responding to others. Goleman 5 Components: Self-awareness, Self-regulation, Motivation, Empathy, Social skills.',
-      'Models of EI (2025 PYQ 1M): Ability model (Mayer & Salovey), Trait model (Petrides), Mixed models (Goleman). Emotion Scales: 1-10 intensity; Valence & Arousal.',
+      'Models of EI (2025 PYQ 1M): Ability model (Mayer & Salovey), Trait model (Petrides), Mixed models (Goleman). Emotion Scales: illustrative 1-10 intensity (not diagnostic); Valence & Arousal.',
     ],
     analogy: 'Stress is revving an engine: a little (eustress) moves you; redlining nonstop (distress) blows the gasket.',
     example: 'Box breathing before an exam shifts you from panic to calm focus.',
@@ -527,13 +527,13 @@ export const UNITS = [
         q: 'What is stress? [5] + Analyse yoga as a way of life for stress management [5] + How can a healthy diet reduce stress? [5]',
         aHtml: `<h4>Part A: What is Stress? [5M]</h4><p><u>Stress</u> is the body's physical and psychological response to demanding pressures. <b>Eustress</b> is positive, motivating stress; <b>Distress</b> is harmful, chronic overload causing headaches, anxiety, and poor concentration.</p>
         <h4>Part B: Yoga as a Way of Life [5M]</h4><ul>
-          <li><b>Asanas (Postures):</b> Release muscular tension and improve physical vitality.</li>
-          <li><b>Pranayama (Breathing) & Meditation:</b> Calm the nervous system and build mental clarity.</li>
-          <li><b>Disciplined Routine:</b> Promotes mind-body balance and resilience.</li>
+          <li><b>Asanas &amp; Breathing:</b> Support mobility and relaxation before study sessions.</li>
+          <li><b>Meditation &amp; Routine:</b> Build attention and a steady self-care habit.</li>
+          <li><b>Healthcare Support:</b> Complements appropriate healthcare; seek professional support if stress persists.</li>
         </ul>
-        <h4>Part C: Healthy Diet & Stress [5M]</h4><ul>
-          <li><b>Balanced Nutrition & Regular Meals:</b> Stabilise blood sugar and energy levels.</li>
-          <li><b>Hydration & Limiting Excess Caffeine:</b> Prevent dehydration headaches, jitters, and sleep disruption.</li>
+        <h4>Part C: Healthy Diet &amp; Stress [5M]</h4><ul>
+          <li><b>Regular Balanced Meals &amp; Hydration:</b> Support stable energy and prevent dehydration discomfort.</li>
+          <li><b>Moderating Excess Caffeine &amp; Routine:</b> Avoids worsened jitteriness/sleep issues (supports coping, though it cannot eliminate stressful circumstances).</li>
         </ul>`,
       },
       {
@@ -611,15 +611,15 @@ export const UNITS = [
     image: 'assets/unit11-decision.jpg',
     videoId: 'decisionFlow',
     simplified: [
-      'Decision-making is selecting the best course of action from available alternatives to reduce uncertainty and solve problems.',
+      'Decision-making (listed as a second Unit V in the source syllabus) is selecting an appropriate course of action from available alternatives.',
       'Follow 6 steps: Identify problem, Set criteria, Generate alternatives, Evaluate (+/-), Select & implement, Review.',
-      'Weigh positives and negatives with a comparison table (e.g., Internship A vs B), and implement branching in C via if / else if / else.',
+      'Weigh positives and negatives (Internship A vs B) and note illustrative C branching via if / else if / else.',
     ],
     original: [
-      'Decision-making (2026 HM-HU501 PYQ 1M): Selecting an appropriate course of action from available alternatives. Importance: Problem-solving, goal achievement, reducing uncertainty, resource efficiency, accountability.',
+      'Decision-making (Syllabus lists as a second Unit V; 2026 HM-HU501 Overlap 1M): Selecting an appropriate course of action from available alternatives. Importance: Problem-solving, goal achievement, reducing uncertainty, resource efficiency, accountability.',
       '6-Step Process: Identify problem -> Set criteria -> Generate alternatives -> Evaluate -> Select & implement -> Review.',
       'Weighing Positives & Negatives: Internship A vs B comparison (Learning, Travel, Stipend, Career relevance) + 2-day exam revision example.',
-      'C for Coding: if (marks >= 60) First division; else if (marks >= 40) Pass; else Fail.',
+      'C for Coding (illustrative thresholds): if (marks >= 60) First division; else if (marks >= 40) Pass; else Fail.',
     ],
     analogy: 'Decision-making is comparing internships by stipend, learning, and travel instead of guessing blindly.',
     example: 'In C: if (marks >= 60) printf("First"); else if (marks >= 40) printf("Pass"); else printf("Fail");',
@@ -636,8 +636,8 @@ export const UNITS = [
     },
     pyqs: [
       {
-        tag: '2026 HM-HU501 · 1M',
-        q: 'Define decision-making.',
+        tag: '2026 HM-HU501 Overlap · 1M',
+        q: 'What is decision making?',
         aHtml: `<p><u>Decision-making</u> is the process of selecting an appropriate course of action from available alternatives.</p>`,
       },
     ],
@@ -652,7 +652,7 @@ export const UNITS = [
     priority: 'Very High',
     image: 'assets/unit5-smart.jpg',
     simplified: [
-      'Exam Pattern (OE-EC506A): 70 marks, 3 hours - Section A (10x1M = 10), Section B (3x5M = 15), Section C (3x15M = 45).',
+      'Exam Pattern (OE-EC506A): 70 marks, 3 hours - Section A (10x1M = 10), Section B (3x5M = 15), Section C (3x15M = 45). Study priorities reflect available PYQs and cannot predict the next paper.',
       '2-Hour Revision Plan: 0-15m Unit I, 15-30m Units II-III, 30-45m Units IV-V, 45-60m Units VI & XI, 60-80m Units VII-VIII, 80-100m Unit IX, 100-110m Unit X, 110-120m PYQs.',
       'Final Memory List: SWOT, SMART, ABC Attitude, EI (Goleman), Motivation & Motives, Conflict Styles (Thomas-Kilmann), Decision-Making.',
     ],

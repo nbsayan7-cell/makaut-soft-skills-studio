@@ -7,6 +7,8 @@ export function ElasticSlider({ value, min = 0.75, max = 2, step = 0.25, onChang
           <div className="h-full bg-amber-400 transition-all duration-150" style={{ width: `${pct}%` }} />
         </div>
         <input
+          id="tts-speed"
+          name="tts-speed"
           type="range"
           aria-label="Speech speed"
           min={min}
