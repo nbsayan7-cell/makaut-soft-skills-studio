@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAKAUT Soft Skills (OE-EC506A) — 70/70 Exam Tutor</title>
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: #111114;
+      --surface-2: #18181b;
+      --border: #27272a;
+      --border-strong: #3f3f46;
+      --text: #fafafa;
+      --muted: #a1a1aa;
+      --accent: #f59e0b;
+      --accent-ink: #18181b;
+      --ok: #10b981;
+      --bad: #ef4444;
+      --radius: 8px;
+      --radius-sm: 6px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    button:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .app { max-width: 1160px; margin: 0 auto; padding: 16px; }
+    header {
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+      justify-content: space-between; padding: 16px 20px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      margin-bottom: 12px;
+    }
+    .brand h1 { margin: 0; font-size: 1.125rem; font-weight: 600; letter-spacing: -0.02em; }
+    .brand small { color: var(--muted); font-size: 0.82rem; }
+    .controls-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .pill-group {
+      display: inline-flex; background: var(--bg); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 2px; gap: 2px;
+    }
+    button {
+      cursor: pointer; border: 1px solid var(--border); background: var(--surface-2);
+      color: var(--text); border-radius: var(--radius-sm); padding: 7px 12px; font-size: 0.85rem;
+      font-weight: 500; transition: border-color 0.15s, background 0.15s, transform 0.12s;
+    }
+    button:hover { border-color: var(--border-strong); background: #222226; }
+    button:active { transform: translateY(1px); }
+    button.active { background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 600; }
+    button.primary {
+      background: var(--accent); color: var(--accent-ink); border: 1px solid var(--accent);
+      font-weight: 600; padding: 9px 18px; font-size: 0.9rem;
+    }
+    button.primary:hover { filter: brightness(1.06); }
+    .pill-group button { border: none; background: transparent; border-radius: 4px; padding: 5px 10px; }
+    .pill-group button.active { background: var(--surface-2); color: var(--text); border: 1px solid var(--border-strong); }
+
+    /* ReactBits-style Pill Nav Bar */
+    .pill-nav {
+      display: flex; flex-wrap: wrap; gap: 4px; padding: 4px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      margin-bottom: 12px;
+    }
+    .pill-nav button { border: none; background: transparent; color: var(--muted); }
+    .pill-nav button:hover { color: var(--text); background: var(--surface-2); }
+    .pill-nav button.active { background: var(--text); color: var(--bg); }
+
+    .progress-wrap {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 12px;
+      background: var(--surface); padding: 10px 16px; border-radius: var(--radius); border: 1px solid var(--border);
+    }
+    .progress-bar { flex: 1; height: 6px; background: var(--bg); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--ok); width: 0%; transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    .tts-bar {
+      position: sticky; top: 8px; z-index: 20;
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+      background: rgba(17, 17, 20, 0.94); backdrop-filter: blur(10px);
+      border: 1px solid var(--border-strong); border-radius: var(--radius); padding: 10px 14px; margin-bottom: 14px;
+    }
+    .tts-left, .tts-right { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    select {
+      background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 6px 8px; font-size: 0.84rem;
+    }
+    .tts-sentence { cursor: pointer; border-radius: 3px; padding: 1px 2px; transition: background 0.15s; }
+    .tts-sentence:hover { background: rgba(245, 158, 11, 0.16); }
+    .tts-sentence.speaking { background: rgba(245, 158, 11, 0.28); color: #fef3c7; }
+
+    .grid { display: grid; grid-template-columns: 272px 1fr; gap: 16px; align-items: start; }
+    @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+    .sidebar, .main {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px;
+    }
+
+    /* ReactBits AnimatedList inspired roadmap */
+    @keyframes listSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .roadmap-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 8px 10px; border-radius: var(--radius-sm); margin-bottom: 4px; cursor: pointer;
+      border: 1px solid transparent; font-size: 0.84rem; color: var(--muted);
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+      animation: listSlideIn 0.25s ease backwards;
+    }
+    .roadmap-item:hover { background: var(--surface-2); color: var(--text); }
+    .roadmap-item.active { border-color: var(--border-strong); background: var(--surface-2); color: var(--text); font-weight: 500; }
+    .roadmap-item.done { border-left: 2px solid var(--ok); }
+    .badge {
+      font-size: 0.68rem; padding: 2px 6px; border-radius: 4px; font-weight: 600;
+      letter-spacing: 0.02em; text-transform: uppercase; white-space: nowrap;
+    }
+    .b-vh { background: rgba(239, 68, 68, 0.14); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.25); }
+    .b-h { background: rgba(245, 158, 11, 0.14); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.25); }
+    .b-pyq { background: rgba(250, 250, 250, 0.08); color: #e4e4e7; border: 1px solid var(--border-strong); }
+    .b-vid { background: rgba(16, 185, 129, 0.14); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.25); }
+
+    .steps-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    .step-btn { font-size: 0.78rem; padding: 5px 10px; border-radius: var(--radius-sm); }
+
+    /* ReactBits SpotlightCard surface */
+    .card {
+      position: relative; overflow: hidden;
+      background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 16px; margin-bottom: 12px;
+      --mx: 50%; --my: 50%;
+    }
+    .card::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+      transition: opacity 0.25s;
+      background: radial-gradient(380px circle at var(--mx) var(--my), rgba(245, 158, 11, 0.08), transparent 60%);
+    }
+    .card:hover::before { opacity: 1; }
+    .analogy-box {
+      background: var(--surface); border-left: 2px solid var(--accent);
+      padding: 10px 12px; border-radius: 4px; margin: 12px 0; font-size: 0.9rem;
+    }
+    .exam-ans {
+      background: rgba(16, 185, 129, 0.06); border-left: 2px solid var(--ok);
+      padding: 12px 14px; border-radius: 4px; margin-top: 10px; font-size: 0.9rem;
+    }
+    .exam-ans h4 { margin: 8px 0 4px; color: #6ee7b7; font-size: 0.9rem; }
+    .exam-ans ul { margin: 4px 0 8px 18px; padding: 0; }
+    .exam-ans u { text-decoration-color: var(--accent); text-underline-offset: 3px; }
+    .quiz-opt { display: block; width: 100%; text-align: left; margin-bottom: 8px; padding: 10px 12px; }
+    .quiz-opt.correct { border-color: var(--ok); background: rgba(16, 185, 129, 0.14); }
+    .quiz-opt.wrong { border-color: var(--bad); background: rgba(239, 68, 68, 0.14); }
+
+    .video-box {
+      background: #050507; border: 1px solid var(--border-strong); border-radius: var(--radius);
+      padding: 12px; margin: 12px 0;
+    }
+    .video-box canvas { width: 100%; height: auto; border-radius: var(--radius-sm); display: block; background: #09090b; }
+    .video-controls { display: flex; align-items: center; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+    .video-progress { flex: 1; height: 4px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+    .video-progress-fill { height: 100%; background: var(--accent); width: 0%; }
+
+    .flashcard {
+      min-height: 150px; display: flex; flex-direction: column; justify-content: center; align-items: center;
+      text-align: center; padding: 20px; border: 1px solid var(--border-strong); border-radius: var(--radius);
+      background: var(--bg); cursor: pointer; user-select: none; margin: 10px 0;
+      transition: border-color 0.2s;
+    }
+    .flashcard:hover { border-color: var(--accent); }
+    .flashcard small { color: var(--muted); margin-top: 8px; }
+    .footer-nav {
+      display: flex; justify-content: space-between; align-items: center; margin-top: 16px;
+      padding-top: 12px; border-top: 1px solid var(--border);
+    }
+    .muted { color: var(--muted); font-size: 0.85rem; }
+    .hidden { display: none; }
+    textarea {
+      width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 10px; font-family: inherit; margin: 8px 0;
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">
+      <h1>MAKAUT Soft Skills & Interpersonal Communication (OE-EC506A)</h1>
+      <small>70/70 Exam-Ready Answers · Nano Banana Visuals · Mini Explainer Videos</small>
+    </div>
+    <div class="controls-row">
+      <div class="pill-group" id="depthToggle">
+        <button data-depth="fast" class="active">⚡ Fast Mode</button>
+        <button data-depth="deep">🧠 Deep Mode</button>
+      </div>
+      <button id="resetBtn">↺ Reset</button>
+    </div>
+  </header>
+
+  <nav class="pill-nav" id="modeTabs" aria-label="Study Modes">
+    <button data-mode="learn" class="active">1. Learn</button>
+    <button data-mode="practice">2. Practice</button>
+    <button data-mode="recall">3. Recall</button>
+    <button data-mode="pyq">4. PYQ (70/70)</button>
+    <button data-mode="revision">5. Rapid Revision</button>
+    <button data-mode="mock">6. Mock Test</button>
+  </nav>
+
+  <div class="progress-wrap">
+    <span id="progressText" style="font-weight:600; font-size:0.88rem;">0 / 11 Units</span>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <span id="mistakeBadge" class="badge b-vh">0 Mistakes</span>
+  </div>
+
+  <div class="tts-bar">
+    <div class="tts-left">
+      <button id="ttsPlay">▶ Read Aloud</button>
+      <button id="ttsPause">⏸ Pause</button>
+      <button id="ttsReplay">⏮ Replay</button>
+      <label class="muted">Speed:
+        <select id="ttsSpeed">
+          <option value="0.75">0.75x</option>
+          <option value="1" selected>1x</option>
+          <option value="1.25">1.25x</option>
+          <option value="1.5">1.5x</option>
+          <option value="1.75">1.75x</option>
+          <option value="2">2x</option>
+        </select>
+      </label>
+    </div>
+    <div class="tts-right">
+      <div class="pill-group" id="sourceToggle">
+        <button data-src="simplified" class="active">Simplified</button>
+        <button data-src="original">Original Notes</button>
+      </div>
+      <button id="downloadAudioBtn">⬇ Audio / Script</button>
+    </div>
+  </div>
+  <div class="muted" style="margin:-8px 0 10px 4px; font-size:0.78rem;">
+    Tip: Click any sentence to start reading from there. Browser TTS plays to speakers; download exports the unit script.
+  </div>
+
+  <div class="grid">
+    <aside class="sidebar">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <strong>Topic Roadmap</strong>
+        <span class="muted">Priority</span>
+      </div>
+      <div id="roadmapList"></div>
+    </aside>
+    <main class="main" id="mainArea"></main>
+  </div>
+</div>
+
+<script>
+const UNITS = [
+  {
+    id: 1, title: "Unit I: Self-Analysis & SWOT", priority: "High",
+    image: "assets/unit1-swot-esteem.jpg",
+    simplified: [
+      "Self-analysis is the systematic examination of your personality, abilities, strengths, weaknesses, emotions, and values.",
+      "SWOT stands for Strengths and Weaknesses (internal), plus Opportunities and Threats (external).",
+      "Self-confidence is belief in your ability to do a specific task, while self-esteem is your overall sense of personal worth.",
+      "To boost self-esteem, use positive self-talk, set achievable goals, accept yourself, and learn from failures."
+    ],
+    original: [
+      "Self-Analysis: Systematic examination of one's own personality, abilities, strengths, weaknesses, emotions, values, and behaviour.",
+      "SWOT Analysis: S (Strengths - internal positive), W (Weaknesses - internal negative), O (Opportunities - external positive), T (Threats - external negative).",
+      "Self-Esteem States (2025 PYQ): Healthy self-esteem, Low self-esteem, Inflated or fragile self-esteem.",
+      "Strategies to enhance self-esteem (2025 PYQ 5M): Positive self-talk, Goal setting, Self-acceptance, Skill development, Healthy relationships, Learn from failure, Self-care."
+    ],
+    analogy: "Self-Confidence is knowing you can drive a car; Self-Esteem is knowing you still matter even if you miss a turn.",
+    example: "Engineering student SWOT: Math skill (S), stage fear (W), college workshops (O), placement competition (T).",
+    check: {
+      q: "Which two SWOT components are EXTERNAL to you?",
+      opts: ["Strengths & Weaknesses", "Opportunities & Threats", "Strengths & Opportunities", "Weaknesses & Threats"],
+      ans: 1,
+      why: "Opportunities and Threats come from the external environment; Strengths and Weaknesses are internal."
+    },
+    practice: {
+      q: "[5M Exam-Style] Explain SWOT analysis with a suitable example.",
+      modelHtml: `<h4>Definition</h4><p><u>SWOT Analysis</u> is a strategic self-assessment tool that evaluates internal capabilities and external conditions affecting a person's goals.</p>
+      <h4>4 Components</h4><ul>
+        <li><b>Strengths (Internal +):</b> Core abilities and advantages (e.g., strong programming and math).</li>
+        <li><b>Weaknesses (Internal −):</b> Areas needing improvement (e.g., stage fear or procrastination).</li>
+        <li><b>Opportunities (External +):</b> Favourable external chances (e.g., college coding workshops, internships).</li>
+        <li><b>Threats (External −):</b> External challenges (e.g., high placement competition).</li>
+      </ul>
+      <h4>Conclusion</h4><p>SWOT converts <u>self-awareness</u> into an actionable career plan by matching strengths to opportunities and fixing weaknesses.</p>`
+    },
+    pyqs: [
+      { tag: "2025 PYQ · 1M", q: "What are the states of self-esteem?", aHtml: `<p>The three states of <u>self-esteem</u> are: (1) <b>Healthy self-esteem</b>, (2) <b>Low self-esteem</b>, and (3) <b>Inflated or fragile self-esteem</b>.</p>` },
+      { tag: "2025 PYQ · 5M", q: "Mention some strategies to enhance self-esteem.", aHtml: `<h4>Definition</h4><p><u>Self-esteem</u> is the overall evaluation of one's own worth and value.</p>
+      <h4>Strategies to Enhance Self-Esteem</h4><ul>
+        <li><b>Positive Self-Talk:</b> Replace self-criticism with constructive encouragement.</li>
+        <li><b>Realistic Goal Setting:</b> Set achievable short-term targets to build mastery.</li>
+        <li><b>Self-Acceptance & Skill Development:</b> Accept flaws while actively upgrading skills.</li>
+        <li><b>Learning from Failure:</b> Treat mistakes as feedback rather than proof of inadequacy.</li>
+        <li><b>Healthy Relationships & Self-Care:</b> Surround yourself with supportive peers and maintain sleep/health.</li>
+      </ul>
+      <h4>Example & Conclusion</h4><p>A student nervous about vivas practises mock answers daily (skill development) and tracks small wins, steadily building <u>healthy self-esteem</u>.</p>` }
+    ],
+    flashcard: { front: "Self-Confidence vs Self-Esteem", back: "Confidence = task-specific ability ('I can code this').\nEsteem = overall personal worth ('I deserve respect even if I fail')." }
+  },
+  {
+    id: 2, title: "Unit II: Creativity & Lateral Thinking", priority: "High",
+    image: "assets/unit2-creativity.jpg",
+    simplified: [
+      "Creativity is the ability to generate original and useful ideas.",
+      "Its 3 componential elements are domain-relevant skills, creativity-relevant processes, and intrinsic task motivation.",
+      "Lateral thinking (Edward de Bono) solves problems by changing perspective instead of following rigid linear steps."
+    ],
+    original: [
+      "Features of Creativity (2025 PYQ 5M): Originality, Fluency, Flexibility, Elaboration, Usefulness, Curiosity.",
+      "Componential model: Domain-relevant skills, Creativity-relevant processes, Intrinsic task motivation.",
+      "Lateral vs Vertical thinking: Lateral explores alternatives and challenges assumptions; Vertical follows logical steps."
+    ],
+    analogy: "Vertical thinking upgrades a candle; lateral thinking invents the light bulb.",
+    example: "Reverse thinking: asking 'How can we make our app frustrating?' to uncover hidden UX flaws.",
+    check: {
+      q: "Who introduced Lateral Thinking?",
+      opts: ["Daniel Goleman", "Edward de Bono", "Peter Salovey", "Stephen Covey"],
+      ans: 1,
+      why: "Edward de Bono coined 'Lateral Thinking' for generating alternative perspectives."
+    },
+    practice: {
+      q: "[5M Exam-Style] Differentiate between Lateral Thinking and Vertical Thinking.",
+      modelHtml: `<h4>Definition</h4><p><u>Vertical thinking</u> uses sequential logic to deepen one path, whereas <u>lateral thinking</u> (Edward de Bono) shifts perspective to generate novel alternatives.</p>
+      <h4>Key Differences</h4><ul>
+        <li><b>Direction:</b> Vertical moves step-by-step in one direction; Lateral branches across multiple angles.</li>
+        <li><b>Assumptions:</b> Vertical accepts existing rules; Lateral challenges assumptions ("What if?").</li>
+        <li><b>Goal:</b> Vertical evaluates and refines; Lateral innovates and discovers new ideas.</li>
+        <li><b>Example:</b> Fixing a slow queue by adding a counter (vertical) vs replacing physical queues with mobile tokens (lateral).</li>
+      </ul>`
+    },
+    pyqs: [
+      { tag: "2025 PYQ · 1M", q: "Analyse the importance of lateral thinking.", aHtml: `<p><u>Lateral thinking</u> encourages innovation, breaks fixed mental assumptions, generates multiple alternatives, and improves creative problem-solving.</p>` },
+      { tag: "2025 PYQ · 5M", q: "What are the features of creativity?", aHtml: `<h4>Definition</h4><p><u>Creativity</u> is the ability to produce ideas that are both original and useful.</p>
+      <h4>6 Key Features</h4><ul>
+        <li><b>Originality:</b> Producing novel, uncommon ideas.</li>
+        <li><b>Fluency:</b> Generating a high volume of ideas quickly.</li>
+        <li><b>Flexibility:</b> Shifting smoothly across different perspectives or categories.</li>
+        <li><b>Elaboration:</b> Developing a rough concept into a detailed, workable solution.</li>
+        <li><b>Usefulness & Curiosity:</b> Ensuring practical value driven by an open, questioning mind.</li>
+      </ul>
+      <h4>Example</h4><p>Using <u>out-of-the-box thinking</u> in a college hackathon to combine IoT sensors with a simple WhatsApp alert bot.</p>` }
+    ],
+    flashcard: { front: "6 Features of Creativity (2025 PYQ 5M)", back: "Originality, Fluency, Flexibility, Elaboration, Usefulness, Curiosity" }
+  },
+  {
+    id: 3, title: "Unit III: Attitude & Etiquette", priority: "High",
+    image: "assets/unit3-attitude.jpg",
+    simplified: [
+      "Attitude is a learned tendency to evaluate people, situations, or ideas positively or negatively.",
+      "The ABC model stands for Affective (feelings), Behavioural (actions), and Cognitive (beliefs).",
+      "Etiquette covers accepted standards of polite behaviour: Professional, Email, Meeting, Dining, and Digital."
+    ],
+    original: [
+      "ABC Model: Affective (feelings), Behavioural (actions/intentions), Cognitive (beliefs).",
+      "Characteristics (2025 PYQ 5M): Learned, Evaluative, Relatively stable, Changeable, Object-specific, Influences behaviour.",
+      "2026 PYQ (1M): Dinner table etiquette — polite dining manners, using utensils appropriately, chewing with mouth closed, respecting other diners."
+    ],
+    analogy: "Attitude is your mind's default camera filter—it tints every situation before you react.",
+    example: "Responding to critical feedback by asking 'What can I improve?' instead of getting defensive.",
+    check: {
+      q: "In the ABC model of attitude, what does 'C' stand for?",
+      opts: ["Confidence", "Cognitive (beliefs)", "Communication", "Creativity"],
+      ans: 1,
+      why: "A = Affective (feelings), B = Behavioural (actions), C = Cognitive (beliefs)."
+    },
+    practice: {
+      q: "[5M Exam-Style] Explain the factors influencing attitude.",
+      modelHtml: `<h4>Definition</h4><p><u>Attitude</u> is a learned evaluative tendency toward people, objects, or situations (formed via the <u>ABC model</u>).</p>
+      <h4>Key Influencing Factors</h4><ul>
+        <li><b>Family & Upbringing:</b> Early values and habits learned at home.</li>
+        <li><b>Education & Peers:</b> Teachers, classmates, and group norms shape openness and confidence.</li>
+        <li><b>Personal Experience:</b> Past successes or rejections reinforce positive or negative mindsets.</li>
+        <li><b>Culture & Media:</b> Social traditions and digital exposure influence beliefs and expectations.</li>
+      </ul>`
+    },
+    pyqs: [
+      { tag: "2025 PYQ · 5M", q: "What are the characteristics of attitude?", aHtml: `<h4>Definition</h4><p><u>Attitude</u> is a learned predisposition to respond favourably or unfavourably toward an object or situation.</p>
+      <h4>Characteristics</h4><ul>
+        <li><b>Learned:</b> Acquired through experience, family, and peers—not innate.</li>
+        <li><b>Evaluative:</b> Involves positive, negative, or neutral judgment.</li>
+        <li><b>Relatively Stable yet Changeable:</b> Persists over time but can shift with new experiences.</li>
+        <li><b>Object-Specific & Guides Behaviour:</b> Directed at specific things (e.g., coding, teamwork) and shapes actions.</li>
+      </ul>
+      <h4>Conclusion</h4><p>Understanding these traits helps students replace negative habits with a <u>constructive attitude</u>.</p>` },
+      { tag: "2026 PYQ · 1M", q: "Explain dinner table etiquette.", aHtml: `<p><u>Dinner table etiquette</u> refers to polite dining manners, including using utensils appropriately, chewing with the mouth closed, and showing respect to fellow diners.</p>` }
+    ],
+    flashcard: { front: "ABC Model of Attitude", back: "A = Affective (Feelings)\nB = Behavioural (Actions)\nC = Cognitive (Beliefs)" }
+  },
+  {
+    id: 4, title: "Unit IV: Motivation & Motives", priority: "Very High",
+    image: "assets/unit4-motivation.jpg",
+    simplified: [
+      "Motivation is the process that initiates, directs, and sustains goal-oriented behaviour.",
+      "Intrinsic motivation comes from inner enjoyment; extrinsic motivation comes from external rewards like marks or prizes.",
+      "Motives are internal desires grouped into Biological, Social, and Personal motives."
+    ],
+    original: [
+      "Types of Motives (2025 PYQ 15M): Biological (hunger, thirst, sleep), Social (affiliation, recognition, achievement), Personal (learning, personal growth, career aspirations).",
+      "Principles of Motivation (2025 PYQ 5M): Understand individual needs, Set clear goals, Provide constructive feedback, Recognise effort/achievement, Encourage autonomy, Provide growth opportunities."
+    ],
+    analogy: "Intrinsic motivation is a solar panel (self-powered); extrinsic motivation is a battery that needs constant recharging.",
+    example: "Coding because you love solving puzzles = intrinsic; coding only for exam marks = extrinsic.",
+    check: {
+      q: "Which type of motive includes recognition, affiliation, and achievement?",
+      opts: ["Biological motive", "Social motive", "Extrinsic reward", "Self-talk"],
+      ans: 1,
+      why: "Social motives involve belonging, recognition, and achievement among people."
+    },
+    practice: {
+      q: "[5M Exam-Style] Differentiate between Intrinsic and Extrinsic Motivation with examples.",
+      modelHtml: `<h4>Definition</h4><p><u>Motivation</u> initiates, directs, and sustains goal-oriented action.</p>
+      <h4>Comparison</h4><ul>
+        <li><b>Intrinsic Motivation:</b> Driven by internal curiosity, joy, and mastery (e.g., building a project for fun). Sustains long-term learning.</li>
+        <li><b>Extrinsic Motivation:</b> Driven by external incentives like grades, certificates, or praise (e.g., studying solely for a prize).</li>
+      </ul>
+      <h4>Conclusion</h4><p>Combining clear external milestones with <u>intrinsic motivation</u> produces the highest persistence.</p>`
+    },
+    pyqs: [
+      { tag: "2025 PYQ · 15M", q: "What are the principles of motivation? [5] + What are motives? [5] + What are the types of motives? [5]", aHtml: `<h4>Part A: Principles of Motivation [5M]</h4><ul>
+        <li><b>Understand Individual Needs:</b> Tailor encouragement to what matters to the person.</li>
+        <li><b>Set Clear Goals & Feedback:</b> Provide specific targets and constructive progress feedback.</li>
+        <li><b>Recognise Effort, Autonomy & Growth:</b> Reward achievement, allow ownership, and offer learning opportunities.</li>
+      </ul>
+      <h4>Part B: What are Motives? [5M]</h4><p>A <u>motive</u> is an internal condition, need, or desire that energises and directs human behaviour toward a specific goal. Unlike external rewards, motives act as the inner push behind actions.</p>
+      <h4>Part C: Types of Motives [5M]</h4><ul>
+        <li><b>Biological Motives:</b> Innate survival needs such as hunger, thirst, and sleep.</li>
+        <li><b>Social Motives:</b> Learned interpersonal drives such as affiliation, recognition, and achievement.</li>
+        <li><b>Personal Motives:</b> Individual aspirations such as curiosity, self-improvement, and career goals.</li>
+      </ul>` }
+    ],
+    flashcard: { front: "3 Types of Motives (2025 PYQ 15M)", back: "1. Biological (hunger, sleep)\n2. Social (affiliation, recognition, achievement)\n3. Personal (learning, growth, career)" }
+  },
+  {
+    id: 5, title: "Unit V: Goal Setting & SMART", priority: "Very High",
+    image: "assets/unit5-smart.jpg",
+    simplified: [
+      "A wish list is just a dream; a goal adds a clear target and an action plan.",
+      "SMART stands for Specific, Measurable, Achievable, Relevant, and Time-bound.",
+      "Short-term goals build confidence through quick wins and bridge the gap to long-term goals."
+    ],
+    original: [
+      "SMART Goals (2025 PYQ 7M): Specific, Measurable, Achievable, Relevant, Time-bound.",
+      "Importance of Short-Term Goals (2025 PYQ 5M): Immediate direction, confidence via small wins, progress tracking, breaks down large goals, supports long-term achievement."
+    ],
+    analogy: "A wish is 'I want to be fit.' A SMART goal is 'I will run 2 km every morning for 30 days.'",
+    example: "SMART C goal: 'Solve 20 array problems in 10 days before mid-sems.'",
+    check: {
+      q: "In SMART goals, what does 'M' stand for?",
+      opts: ["Motivated", "Measurable", "Manageable", "Meaningful"],
+      ans: 1,
+      why: "M = Measurable, letting you track concrete numbers."
+    },
+    practice: {
+      q: "[5M Exam-Style] Explain the 8-step Blueprint for Success.",
+      modelHtml: `<h4>Steps in a Blueprint for Success</h4><ul>
+        <li>1. Identify the primary goal; 2. Assess current strengths/weaknesses; 3. Convert into <u>SMART targets</u>; 4. Gather resources; 5. Break into daily tasks; 6. Set deadlines; 7. Monitor progress; 8. Review and refine.</li>
+      </ul>`
+    },
+    pyqs: [
+      { tag: "2025 PYQ · 7M+8M", q: "What are SMART goals? [7] + What makes a person smart? [8]", aHtml: `<h4>Part A: SMART Goals [7M]</h4><p><u>Goal setting</u> turns vague wishes into structured plans using the <b>SMART</b> framework:</p><ul>
+        <li><b>Specific:</b> Clear and unambiguous target.</li>
+        <li><b>Measurable:</b> Quantifiable progress (e.g., 20 problems).</li>
+        <li><b>Achievable:</b> Realistic given time and resources.</li>
+        <li><b>Relevant:</b> Aligned with broader academic/career aims.</li>
+        <li><b>Time-bound:</b> Fixed deadline (e.g., 10 days).</li>
+      </ul><p><b>Example:</b> "Complete all 11 Soft Skills units and solve 2 PYQ papers in 5 days."</p>
+      <h4>Part B: What Makes a Person Smart? [8M]</h4><ul>
+        <li><b>Self-Awareness & Emotional Intelligence:</b> Understanding strengths and regulating emotions.</li>
+        <li><b>Goal-Directed Planning & Time Management:</b> Prioritising high-impact tasks.</li>
+        <li><b>Adaptability, Critical Thinking & Continuous Learning:</b> Solving problems creatively and learning from feedback.</li>
+      </ul>` },
+      { tag: "2025 PYQ · 5M", q: "Analyse the importance of short-term goals.", aHtml: `<h4>Importance</h4><ul>
+        <li>Provide immediate daily direction and reduce overwhelm.</li>
+        <li>Build <u>self-confidence</u> through frequent small wins.</li>
+        <li>Make progress measurable and break massive long-term goals into manageable steps.</li>
+      </ul>` }
+    ],
+    flashcard: { front: "Expand SMART", back: "Specific, Measurable, Achievable, Relevant, Time-bound" }
+  },
+  {
+    id: 6, title: "Unit VI: Time Management", priority: "High",
+    image: "assets/unit6-time.jpg",
+    videoId: "eisenhower",
+    simplified: [
+      "Time management is systematic planning and prioritisation to use limited time effectively.",
+      "Diagnose time wasters first—social media, procrastination, and unplanned interruptions.",
+      "Use the Eisenhower Matrix to sort tasks into Do Now, Schedule, Delegate, and Eliminate."
+    ],
+    original: [
+      "Time management (2025 PYQ 1M): Systematic planning and prioritisation of activities to use time effectively.",
+      "Eisenhower Matrix: Q1 Urgent & Important (Do now), Q2 Important & Not Urgent (Schedule), Q3 Urgent & Less Important (Delegate), Q4 Neither (Eliminate)."
+    ],
+    analogy: "Your day is a jar: put big rocks (Important Q1/Q2 tasks) in first, or sand (scrolling) fills it up.",
+    example: "Daily 30-min revision sits in Q2 (Important, Not Urgent) and prevents Q1 exam-night panic.",
+    check: {
+      q: "Daily exam revision two weeks before finals belongs to which quadrant?",
+      opts: ["Q1: Urgent & Important", "Q2: Important & Not Urgent", "Q3: Urgent & Less Important", "Q4: Eliminate"],
+      ans: 1,
+      why: "High importance, not yet an emergency—schedule it in Q2."
+    },
+    practice: {
+      q: "[5M Exam-Style] Explain the importance of time management and methods to prioritise work.",
+      modelHtml: `<h4>Definition & Importance</h4><p><u>Time management</u> is systematic planning to maximise productivity, reduce exam stress, and meet deadlines.</p>
+      <h4>Prioritisation Methods</h4><ul>
+        <li><b>Eisenhower Matrix:</b> Q1 Do Now (Urgent+Important), Q2 Schedule (Important+Not Urgent), Q3 Delegate, Q4 Eliminate.</li>
+        <li><b>To-Do Lists & Weekly Planners:</b> Time-blocking high-priority study slots and eliminating time wasters (social media, procrastination).</li>
+      </ul>`
+    },
+    pyqs: [
+      { tag: "2025 PYQ · 1M", q: "What is time management?", aHtml: `<p><u>Time management</u> is the systematic planning and prioritisation of activities to use limited time effectively.</p>` }
+    ],
+    flashcard: { front: "4 Quadrants of Eisenhower Matrix", back: "Q1: Do Now\nQ2: Schedule\nQ3: Delegate\nQ4: Eliminate" }
+  },
+  {
+    id: 7, title: "Unit VII: Interpersonal Skills & Teamwork", priority: "Very High",
+    image: "assets/unit7-interpersonal.jpg",
+    videoId: "commLoop",
+    simplified: [
+      "Interpersonal communication exchanges messages and feelings via Sender, Message, Channel, Receiver, Feedback, and Noise.",
+      "Core interpersonal skills are active listening, empathy, clarity, respect, and gratitude.",
+      "Teamwork combines individual strengths—essential personally, socially, educationally, and professionally."
+    ],
+    original: [
+      "Interpersonal communication (2025 PYQ 1M): Exchange of messages, ideas, and feelings between people.",
+      "How teamwork relates to interpersonal skills (2025 PYQ 7M): Communication, active listening, empathy, trust, conflict resolution, feedback, respect.",
+      "How teamwork affects society (2025 PYQ 8M): Cooperation, community relationships, shared responsibility, social problem-solving, diversity respect."
+    ],
+    analogy: "A team without interpersonal skills is an orchestra playing fast with zero harmony.",
+    example: "When a teammate misses a deadline, active listening + clear expectations fix it faster than blame.",
+    check: {
+      q: "Which element confirms to the sender that the message was understood?",
+      opts: ["Noise", "Channel", "Feedback", "Gratitude"],
+      ans: 2,
+      why: "Feedback closes the communication loop."
+    },
+    practice: {
+      q: "[5M Exam-Style] Explain the 6 elements of interpersonal communication.",
+      modelHtml: `<p><u>Interpersonal communication</u> involves: <b>Sender</b> (encodes idea), <b>Message</b> (content), <b>Channel</b> (medium), <b>Receiver</b> (decodes), <b>Feedback</b> (response confirming understanding), and <b>Noise</b> (any barrier/distraction).</p>`
+    },
+    pyqs: [
+      { tag: "2025 PYQ · 7M+8M", q: "How is teamwork related to interpersonal skills? [7] + How does teamwork affect society socially? [8]", aHtml: `<h4>Part A: Teamwork & Interpersonal Skills [7M]</h4><p><u>Teamwork</u> relies directly on strong interpersonal skills:</p><ul>
+        <li><b>Clear Communication & Active Listening:</b> Prevents misunderstandings and ensures aligned goals.</li>
+        <li><b>Empathy, Trust & Respect:</b> Builds psychological safety so members share ideas openly.</li>
+        <li><b>Constructive Feedback & Conflict Resolution:</b> Turns disagreements into <u>collaboration</u>.</li>
+      </ul>
+      <h4>Part B: How Teamwork Affects Society Socially [8M]</h4><ul>
+        <li><b>Community Cooperation & Shared Responsibility:</b> Solves civic and neighbourhood challenges together.</li>
+        <li><b>Respect for Diversity:</b> Unites people across different backgrounds toward common goals.</li>
+        <li><b>Institutional Coordination:</b> Strengthens colleges, workplaces, and social organisations through mutual support.</li>
+      </ul>` }
+    ],
+    flashcard: { front: "6 Elements of Communication", back: "Sender, Message, Channel, Receiver, Feedback, Noise" }
+  },
+  {
+    id: 8, title: "Unit VIII: Leadership", priority: "Very High",
+    image: "assets/unit8-leadership.jpg",
+    simplified: [
+      "Leadership is influencing and guiding people toward a shared objective.",
+      "The 3 classic styles are Autocratic (leader decides), Democratic (team participates), and Laissez-faire (hands-off).",
+      "Leaders fail due to poor communication, unclear goals, no delegation, favouritism, and lack of accountability."
+    ],
+    original: [
+      "Causes of leadership failure (2025 PYQ 7M): Poor communication, Lack of clear goals, Unethical behaviour, Inability to delegate, Ignoring feedback, Favouritism, Poor decision-making, Lack of accountability.",
+      "How a person displays leadership (2025 PYQ 8M): Initiative, shared goal, listening, fair delegation, informed decisions, resolving disagreements, accountability."
+    ],
+    analogy: "A boss says 'Go'; a leader says 'Let's go' and clears the roadblocks.",
+    example: "In a hackathon, a democratic leader divides tasks fairly, listens to blockers, and owns the demo.",
+    check: {
+      q: "Which leadership style involves team members in decision-making?",
+      opts: ["Autocratic", "Democratic", "Laissez-faire", "Passive"],
+      ans: 1,
+      why: "Democratic leadership encourages participation and shared decisions."
+    },
+    practice: {
+      q: "[5M Exam-Style] Compare Autocratic, Democratic, and Laissez-faire leadership.",
+      modelHtml: `<ul><li><b>Autocratic:</b> Leader decides alone—fast in crises, low team input.</li>
+      <li><b>Democratic:</b> Shared decision-making—high motivation and ownership.</li>
+      <li><b>Laissez-faire:</b> Hands-off—effective only for highly skilled, self-directed teams.</li></ul>`
+    },
+    pyqs: [
+      { tag: "2025 PYQ · 7M+8M", q: "What are the causes of leadership failures? [7] + How can a person display leadership? [8]", aHtml: `<h4>Part A: Causes of Leadership Failure [7M]</h4><ul>
+        <li><b>Poor Communication & Unclear Goals:</b> Team lacks direction and clarity.</li>
+        <li><b>Inability to Delegate & Ignoring Feedback:</b> Bottlenecks work and alienates members.</li>
+        <li><b>Favouritism, Unethical Behaviour & No Accountability:</b> Destroys trust and team morale.</li>
+      </ul>
+      <h4>Part B: How a Person Displays Leadership [8M]</h4><ul>
+        <li><b>Takes Initiative & Sets Shared Vision:</b> Steps up early and aligns the group.</li>
+        <li><b>Active Listening & Fair Delegation:</b> Assigns roles by strength and respects input.</li>
+        <li><b>Informed Decisions, Conflict Resolution & Accountability:</b> Resolves disputes fairly, recognises effort, and owns outcomes.</li>
+      </ul>` }
+    ],
+    flashcard: { front: "3 Leadership Styles", back: "Autocratic, Democratic, Laissez-faire" }
+  },
+  {
+    id: 9, title: "Unit IX: Stress & Emotional Intelligence", priority: "Very High",
+    image: "assets/unit9-stress-ei.jpg",
+    videoId: "circleControl",
+    simplified: [
+      "Eustress is helpful stress; Distress is harmful, overwhelming stress.",
+      "Focus on your Circle of Control (sleep, study, breathing) instead of your Circle of Concern.",
+      "Yoga and a healthy diet reduce stress, while Goleman's 5 EI components help you master emotions."
+    ],
+    original: [
+      "Yoga & Stress (2025 PYQ 5M): Asanas, Breathing practices, Meditation, Routine, Relaxation.",
+      "Healthy Diet & Stress (2025 PYQ 5M): Regular meals, balanced nutrition, hydration, limiting excess caffeine.",
+      "Models of EI (2025 PYQ 1M): Ability model (Mayer & Salovey), Trait model (Petrides), Mixed models (Goleman)."
+    ],
+    analogy: "Stress is revving an engine: a little (eustress) moves you; redlining nonstop (distress) blows the gasket.",
+    example: "Box breathing before an exam shifts you from panic to calm focus.",
+    check: {
+      q: "Which of Goleman's 5 EI components means managing your own impulses?",
+      opts: ["Empathy", "Self-regulation", "Social skills", "Ability model"],
+      ans: 1,
+      why: "Self-regulation is managing your own emotions; Empathy is understanding others'."
+    },
+    practice: {
+      q: "[5M Exam-Style] Explain Emotional Intelligence and its importance with an example.",
+      modelHtml: `<h4>Definition</h4><p><u>Emotional Intelligence (EI)</u> is the ability to recognise, understand, and manage one's own emotions and respond empathetically to others (Goleman's 5 components: Self-awareness, Self-regulation, Motivation, Empathy, Social skills).</p>
+      <h4>Example</h4><p>Staying calm under a tough viva question (<u>emotional regulation</u>) instead of panicking lets you recall concepts clearly.</p>`
+    },
+    pyqs: [
+      { tag: "2025 PYQ · 15M", q: "What is stress? [5] + Analyse yoga as a way of life for stress management [5] + How can a healthy diet reduce stress? [5]", aHtml: `<h4>Part A: What is Stress? [5M]</h4><p><u>Stress</u> is the body's physical and psychological response to demanding pressures. <b>Eustress</b> is positive, motivating stress; <b>Distress</b> is harmful, chronic overload causing headaches, anxiety, and poor concentration.</p>
+      <h4>Part B: Yoga as a Way of Life [5M]</h4><ul>
+        <li><b>Asanas (Postures):</b> Release muscular tension and improve physical vitality.</li>
+        <li><b>Pranayama (Breathing) & Meditation:</b> Calm the nervous system and build mental clarity.</li>
+        <li><b>Disciplined Routine:</b> Promotes mind-body balance and resilience.</li>
+      </ul>
+      <h4>Part C: Healthy Diet & Stress [5M]</h4><ul>
+        <li><b>Balanced Nutrition & Regular Meals:</b> Stabilise blood sugar and energy levels.</li>
+        <li><b>Hydration & Limiting Excess Caffeine:</b> Prevent dehydration headaches, jitters, and sleep disruption.</li>
+      </ul>` },
+      { tag: "2025 PYQ · 1M", q: "Mention models of EI.", aHtml: `<p>The three models of EI are: <b>Ability model</b> (Mayer & Salovey), <b>Trait model</b> (Petrides), and <b>Mixed model</b> (Goleman).</p>` }
+    ],
+    flashcard: { front: "Goleman's 5 EI Components", back: "Self-awareness, Self-regulation, Motivation, Empathy, Social skills" }
+  },
+  {
+    id: 10, title: "Unit X: Conflict Resolution", priority: "High",
+    image: "assets/unit10-conflict.jpg",
+    simplified: [
+      "Conflict is a disagreement or perceived incompatibility between people, groups, or goals.",
+      "The 5 levels of conflict are Intrapersonal, Interpersonal, Intragroup, Intergroup, and Organisational.",
+      "Thomas-Kilmann gives 5 styles: Avoiding, Accommodating, Competing, Compromising, and Collaborating (Win-Win)."
+    ],
+    original: [
+      "Levels of conflict (2025 PYQ 5M): Intrapersonal, Interpersonal, Intragroup, Intergroup, Organisational.",
+      "Thomas–Kilmann 5 styles: Avoiding, Accommodating, Competing, Compromising, Collaborating."
+    ],
+    analogy: "Two people want one orange: Competing fights; Compromising cuts it; Collaborating asks why—one wants juice, the other wants the peel!",
+    example: "Two teammates arguing over slides collaborate: one designs visuals, the other writes speaker notes.",
+    check: {
+      q: "Which conflict style aims for a Win-Win outcome?",
+      opts: ["Avoiding", "Competing", "Compromising", "Collaborating"],
+      ans: 3,
+      why: "Collaborating (high assertiveness + high cooperativeness) achieves Win-Win."
+    },
+    practice: {
+      q: "[5M Exam-Style] Explain the 5 Thomas-Kilmann approaches to conflict resolution.",
+      modelHtml: `<ul>
+        <li><b>Avoiding (Lose-Lose):</b> Withdrawing from minor or heated issues temporarily.</li>
+        <li><b>Accommodating (Lose-Win):</b> Yielding to preserve harmony.</li>
+        <li><b>Competing (Win-Lose):</b> Asserting your view in emergencies or firm rules.</li>
+        <li><b>Compromising (Give & Take):</b> Both sides concede something for a quick middle ground.</li>
+        <li><b>Collaborating (Win-Win):</b> Working together to fully satisfy both parties' core needs.</li>
+      </ul>`
+    },
+    pyqs: [
+      { tag: "2025 PYQ · 5M", q: "Analyse the different levels of conflict.", aHtml: `<h4>Definition</h4><p><u>Conflict</u> is a perceived incompatibility of goals, values, or actions.</p>
+      <h4>5 Levels of Conflict</h4><ul>
+        <li><b>Intrapersonal:</b> Within oneself (e.g., choosing between two career paths).</li>
+        <li><b>Interpersonal:</b> Between two individuals (e.g., project partners disagreeing).</li>
+        <li><b>Intragroup:</b> Within a single team or committee.</li>
+        <li><b>Intergroup:</b> Between two different teams or departments.</li>
+        <li><b>Organisational:</b> Across management and staff or wider institutional policies.</li>
+      </ul>` }
+    ],
+    flashcard: { front: "5 Thomas-Kilmann Styles", back: "Avoiding, Accommodating, Competing, Compromising, Collaborating" }
+  },
+  {
+    id: 11, title: "Unit XI: Decision Making & C Coding", priority: "High",
+    image: "assets/unit11-decision.jpg",
+    videoId: "decisionFlow",
+    simplified: [
+      "Decision-making is selecting the best course of action from available alternatives.",
+      "Follow 6 steps: Identify problem, Set criteria, Generate alternatives, Evaluate, Select & implement, Review.",
+      "In C programming, decision-making uses if / else if / else statements."
+    ],
+    original: [
+      "Decision-making (2026 HM-HU501 PYQ 1M): Selecting an appropriate course of action from available alternatives.",
+      "6-Step Process: Identify problem -> Set criteria -> Generate alternatives -> Evaluate -> Select & implement -> Review.",
+      "C for Coding: if (marks >= 60) First division; else if (marks >= 40) Pass; else Fail."
+    ],
+    analogy: "Decision-making is comparing internships by stipend, learning, and travel instead of guessing blindly.",
+    example: "In C: if (marks >= 60) printf(\"First\"); else if (marks >= 40) printf(\"Pass\"); else printf(\"Fail\");",
+    check: {
+      q: "What is the final step in the 6-step decision-making process?",
+      opts: ["Generate alternatives", "Review", "Set criteria", "Identify problem"],
+      ans: 1,
+      why: "After implementing, you Review the outcome."
+    },
+    practice: {
+      q: "[5M Exam-Style] Explain the 6-step decision-making process with C branching example.",
+      modelHtml: `<h4>6-Step Process</h4><p>1. Identify Problem → 2. Set Criteria → 3. Generate Alternatives → 4. Weigh Positives/Negatives → 5. Select & Implement → 6. Review Results.</p>
+      <h4>C Decision-Making Example</h4><pre style="background:#0b1220;padding:8px;border-radius:6px;">if (marks >= 60) printf("First Division");\nelse if (marks >= 40) printf("Pass");\nelse printf("Fail");</pre>`
+    },
+    pyqs: [
+      { tag: "2026 PYQ · 1M", q: "Define decision-making.", aHtml: `<p><u>Decision-making</u> is the process of selecting an appropriate course of action from available alternatives.</p>` }
+    ],
+    flashcard: { front: "6-Step Decision Process", back: "Identify -> Criteria -> Alternatives -> Evaluate -> Select & Act -> Review" }
+  }
+];
+
+const STORE_KEY = "makaut_softskills_tutor_v2";
+let state = JSON.parse(localStorage.getItem(STORE_KEY) || "null") || {
+  unitIdx: 0, step: 1, mode: "learn", depth: "fast", src: "simplified", completed: [], mistakes: []
+};
+const save = () => localStorage.setItem(STORE_KEY, JSON.stringify(state));
+
+// Mini Explainer Video Engine (Canvas Animations for key process units)
+let vidTimer = null, vidFrame = 0, vidPlaying = false;
+function stopVideo() {
+  if (vidTimer) clearInterval(vidTimer);
+  vidTimer = null; vidPlaying = false;
+}
+function startVideo(type) {
+  stopVideo();
+  const canvas = document.getElementById("miniVidCanvas");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  vidPlaying = true;
+  const total = 120; // 12 sec loop @ 10fps
+  const draw = () => {
+    const p = (vidFrame % total) / total;
+    const fill = document.getElementById("vidProgressFill");
+    if (fill) fill.style.width = `${Math.round(p * 100)}%`;
+    ctx.fillStyle = "#0b1220"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.font = "bold 15px system-ui"; ctx.textAlign = "center";
+
+    if (type === "commLoop") {
+      const nodes = [{x:80,y:95,t:"Sender"},{x:220,y:50,t:"Message"},{x:360,y:50,t:"Channel"},{x:500,y:95,t:"Receiver"},{x:290,y:150,t:"Feedback"}];
+      ctx.strokeStyle = "#334155"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(80,95); ctx.lineTo(220,50); ctx.lineTo(360,50); ctx.lineTo(500,95); ctx.lineTo(290,150); ctx.closePath(); ctx.stroke();
+      const idx = Math.floor(p * 5);
+      nodes.forEach((n, i) => {
+        ctx.fillStyle = i === idx ? "#38bdf8" : "#1e293b";
+        ctx.beginPath(); ctx.arc(n.x, n.y, 30, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = i === idx ? "#082f49" : "#f1f5f9";
+        ctx.fillText(n.t, n.x, n.y + 5);
+      });
+      ctx.fillStyle = p > 0.35 && p < 0.55 ? "#f87171" : "#64748b";
+      ctx.fillText("⚡ Noise (Barrier)", 290, 95);
+    } else if (type === "eisenhower") {
+      const quads = [
+        {x:20,y:20,w:260,h:75,c:"#7f1d1d",t:"Q1 DO NOW: Exam Tomorrow"},
+        {x:300,y:20,w:260,h:75,c:"#064e3b",t:"Q2 SCHEDULE: Daily Revision"},
+        {x:20,y:105,w:260,h:75,c:"#78350f",t:"Q3 DELEGATE: Minor Errands"},
+        {x:300,y:105,w:260,h:75,c:"#1e293b",t:"Q4 ELIMINATE: Doomscrolling"}
+      ];
+      const active = Math.floor(p * 4);
+      quads.forEach((q, i) => {
+        ctx.fillStyle = q.c; ctx.fillRect(q.x, q.y, q.w, q.h);
+        if (i === active) { ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 3; ctx.strokeRect(q.x, q.y, q.w, q.h); }
+        ctx.fillStyle = "#f1f5f9"; ctx.fillText(q.t, q.x + q.w/2, q.y + 42);
+      });
+    } else if (type === "circleControl") {
+      const pulse = Math.sin(p * Math.PI * 2) * 8;
+      ctx.fillStyle = "rgba(248,113,113,0.18)"; ctx.beginPath(); ctx.arc(290,100,88,0,Math.PI*2); ctx.fill();
+      ctx.fillStyle = "rgba(251,191,36,0.22)"; ctx.beginPath(); ctx.arc(290,100,60,0,Math.PI*2); ctx.fill();
+      ctx.fillStyle = "rgba(52,211,153,0.35)"; ctx.beginPath(); ctx.arc(290,100,34 + pulse/2,0,Math.PI*2); ctx.fill();
+      ctx.fillStyle = "#f1f5f9";
+      ctx.fillText("Concern (Paper Difficulty)", 290, 26);
+      ctx.fillText("Influence (Group Study)", 290, 56);
+      ctx.fillText("CONTROL", 290, 105);
+    } else if (type === "decisionFlow") {
+      const steps = ["1.Identify","2.Criteria","3.Options","4.Evaluate","5.Select","6.Review"];
+      const active = Math.floor(p * 6);
+      steps.forEach((s, i) => {
+        const x = 18 + i * 92;
+        ctx.fillStyle = i === active ? "#38bdf8" : "#1e293b";
+        ctx.fillRect(x, 35, 84, 42);
+        ctx.fillStyle = i === active ? "#082f49" : "#f1f5f9";
+        ctx.fillText(s, x + 42, 61);
+      });
+      ctx.fillStyle = "#6ee7b7";
+      ctx.fillText("C Demo: marks = 72  -->  if (marks >= 60) First Division!", 290, 135);
+    }
+    vidFrame++;
+  };
+  draw();
+  vidTimer = setInterval(draw, 100);
+}
+
+// TTS Engine
+let ttsQueue = [], ttsPos = 0, ttsActive = false;
+function stopTTS() {
+  window.speechSynthesis.cancel(); ttsActive = false;
+  document.querySelectorAll(".tts-sentence.speaking").forEach(el => el.classList.remove("speaking"));
+}
+function speakFrom(idx) {
+  if (!("speechSynthesis" in window)) return alert("Browser TTS not supported.");
+  stopTTS();
+  const spans = Array.from(document.querySelectorAll(".tts-sentence"));
+  if (!spans.length) return;
+  ttsQueue = spans; ttsPos = Math.max(0, Math.min(idx, spans.length - 1)); ttsActive = true;
+  speakNext();
+}
+function speakNext() {
+  if (!ttsActive || ttsPos >= ttsQueue.length) { stopTTS(); return; }
+  document.querySelectorAll(".tts-sentence.speaking").forEach(el => el.classList.remove("speaking"));
+  const el = ttsQueue[ttsPos]; el.classList.add("speaking");
+  const u = new SpeechSynthesisUtterance(el.textContent);
+  u.rate = parseFloat(document.getElementById("ttsSpeed").value || "1");
+  u.onend = () => { if (ttsActive) { ttsPos++; speakNext(); } };
+  window.speechSynthesis.speak(u);
+}
+const renderSentences = arr => arr.map((s, i) => `<span class="tts-sentence" data-sidx="${i}">${s} </span>`).join("");
+
+function renderRoadmap() {
+  const list = document.getElementById("roadmapList");
+  list.innerHTML = UNITS.map((u, idx) => {
+    const done = state.completed.includes(u.id);
+    return `<div class="roadmap-item ${idx === state.unitIdx ? "active" : ""} ${done ? "done" : ""}" data-uidx="${idx}">
+      <span>${done ? "✓ " : ""}${u.title}</span>
+      <span class="badge ${u.priority === "Very High" ? "b-vh" : "b-h"}">${u.priority}</span>
+    </div>`;
+  }).join("");
+  list.querySelectorAll(".roadmap-item").forEach(el => {
+    el.onclick = () => { stopTTS(); stopVideo(); state.unitIdx = parseInt(el.dataset.uidx, 10); state.step = 1; state.mode = "learn"; save(); render(); };
+  });
+}
+
+function updateHeader() {
+  document.getElementById("progressText").textContent = `${state.completed.length} / ${UNITS.length} Units Mastered`;
+  document.getElementById("progressFill").style.width = `${Math.round((state.completed.length / UNITS.length) * 100)}%`;
+  document.getElementById("mistakeBadge").textContent = `${state.mistakes.length} Mistakes`;
+  document.querySelectorAll("#modeTabs button").forEach(b => b.classList.toggle("active", b.dataset.mode === state.mode));
+  document.querySelectorAll("#depthToggle button").forEach(b => b.classList.toggle("active", b.dataset.depth === state.depth));
+  document.querySelectorAll("#sourceToggle button").forEach(b => b.classList.toggle("active", b.dataset.src === state.src));
+}
+
+function renderLearn(u) {
+  const steps = ["1. Visual", "2. Check", "3. Practice", "4. PYQ", "5. Recall", "6. Reinforce", "7. Complete"];
+  let html = `<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+    <h2 style="margin:0; font-size:1.2rem;">${u.title}</h2>
+    <span class="badge b-pyq">${state.depth === "fast" ? "Fast Mode" : "Deep Mode"}</span>
+  </div>
+  <div class="steps-bar">${steps.map((s, i) => `<button class="step-btn ${state.step === i + 1 ? "active" : ""}" data-step="${i + 1}">${s}</button>`).join("")}</div>`;
+
+  const lines = state.src === "simplified" ? u.simplified : u.original;
+  const shownLines = state.depth === "fast" ? lines.slice(0, 3) : lines;
+
+  if (state.step === 1) {
+    html += `<div class="card">
+      <strong>Visual & Core Explanation</strong>
+      <p style="margin-top:8px;">${renderSentences(shownLines)}</p>
+      ${u.image ? `<img src="${u.image}" alt="${u.title} visual" style="width:100%; border-radius:10px; border:1px solid var(--border); margin:10px 0;" />` : ""}
+      ${u.videoId ? `<div class="video-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <span class="badge b-vid">▶ Mini Explainer Video</span>
+          <small class="muted">Animated Concept Walkthrough</small>
+        </div>
+        <canvas id="miniVidCanvas" width="580" height="190"></canvas>
+        <div class="video-controls">
+          <button id="vidPlayBtn">▶ Play</button>
+          <button id="vidPauseBtn">⏸ Pause</button>
+          <button id="vidReplayBtn">↺ Replay</button>
+          <div class="video-progress"><div class="video-progress-fill" id="vidProgressFill"></div></div>
+        </div>
+      </div>` : ""}
+      <div class="analogy-box"><strong>Memorable Analogy:</strong> ${renderSentences([u.analogy])}</div>
+      <div class="muted"><strong>Real-life / Exam Example:</strong> ${u.example}</div>
+    </div>`;
+  } else if (state.step === 2) {
+    html += `<div class="card"><strong>Quick Understanding Check</strong><p>${renderSentences([u.check.q])}</p>
+      <div id="checkOpts">${u.check.opts.map((o, i) => `<button class="quiz-opt" data-opt="${i}">${o}</button>`).join("")}</div>
+      <div id="checkFeedback" class="muted" style="margin-top:8px;"></div></div>`;
+  } else if (state.step === 3) {
+    html += `<div class="card"><strong>Question Practice (70/70 Model Answer)</strong>
+      <p>${renderSentences([u.practice.q])}</p>
+      <textarea rows="3" placeholder="Draft your points before viewing the 70/70 model answer..."></textarea>
+      <button id="revealPractice">Show 70/70 Model Answer</button>
+      <div id="practiceSol" class="exam-ans hidden">${u.practice.modelHtml}</div></div>`;
+  } else if (state.step === 4) {
+    html += `<div class="card"><strong>Actual Previous-Year Questions (70/70 Format)</strong>
+      ${u.pyqs.map((p, idx) => `<div style="margin-top:10px; padding-top:10px; border-top:1px solid var(--border);">
+        <span class="badge b-pyq">${p.tag}</span>
+        <p style="margin:6px 0;">${renderSentences([p.q])}</p>
+        <button class="revealPyq" data-pidx="${idx}">Show 70/70 Exam Answer</button>
+        <div id="pyqAns-${idx}" class="exam-ans hidden">${p.aHtml}</div>
+      </div>`).join("")}</div>`;
+  } else if (state.step === 5) {
+    html += `<div class="card"><strong>Active Recall Flashcard</strong>
+      <div class="flashcard" id="flashcardBox">
+        <div id="fcFront"><strong>${u.flashcard.front}</strong><small>(Click to flip)</small></div>
+        <div id="fcBack" class="hidden" style="white-space:pre-line;">${u.flashcard.back}</div>
+      </div></div>`;
+  } else if (state.step === 6) {
+    const m = state.mistakes[0];
+    const prior = UNITS[Math.max(0, state.unitIdx - 1)];
+    html += `<div class="card"><strong>Memory Reinforcement</strong>
+      ${m ? `<p><strong>From Mistake Tracker:</strong> ${m.q}</p><div class="analogy-box">Correct: ${m.correct}</div><button id="clearOneMistake">Got it now ✓</button>`
+          : `<p>No pending mistakes! Quick review from <strong>${prior.title}</strong>:</p><p>${prior.flashcard.front} → <em>${prior.flashcard.back}</em></p>`}</div>`;
+  } else {
+    html += `<div class="card"><strong>Unit Complete!</strong><p>Ready to move to the next unit.</p>
+      <button class="primary" id="completeUnitBtn">✓ Mark Complete & Next Unit</button></div>`;
+  }
+
+  html += `<div class="footer-nav"><button id="prevStepBtn">← Back</button>
+    <button class="primary" id="nextStepBtn">${state.step < 7 ? "Next Step →" : "Next Unit →"}</button></div>`;
+  return html;
+}
+
+function renderMode() {
+  const main = document.getElementById("mainArea");
+  const u = UNITS[state.unitIdx];
+  stopVideo();
+
+  if (state.mode === "learn") {
+    main.innerHTML = renderLearn(u);
+    wireLearnEvents(u);
+    if (state.step === 1 && u.videoId) startVideo(u.videoId);
+  } else if (state.mode === "practice") {
+    main.innerHTML = `<h2>Practice Mode — 70/70 Model Answers</h2>` + UNITS.map(x => `
+      <div class="card"><strong>${x.title}</strong><p>${renderSentences([x.practice.q])}</p>
+      <button onclick="this.nextElementSibling.classList.toggle('hidden')">Show 70/70 Answer</button>
+      <div class="exam-ans hidden">${x.practice.modelHtml}</div></div>`).join("");
+  } else if (state.mode === "recall") {
+    main.innerHTML = `<h2>Active Recall — Flip Flashcards</h2>` + UNITS.map(x => `
+      <div class="flashcard" onclick="this.querySelector('.fb').classList.toggle('hidden')">
+        <strong>${x.flashcard.front}</strong>
+        <div class="fb hidden" style="margin-top:10px; white-space:pre-line; color:#6ee7b7;">${x.flashcard.back}</div>
+      </div>`).join("");
+  } else if (state.mode === "pyq") {
+    main.innerHTML = `<h2>Actual PYQ Bank (70/70 Full Exam Answers)</h2>` + UNITS.flatMap(x => x.pyqs.map(p => `
+      <div class="card"><span class="badge b-pyq">${p.tag}</span> · <span class="muted">${x.title}</span>
+      <p>${renderSentences([p.q])}</p>
+      <button onclick="this.nextElementSibling.classList.toggle('hidden')">Show 70/70 Exam Answer</button>
+      <div class="exam-ans hidden">${p.aHtml}</div></div>`)).join("");
+  } else if (state.mode === "revision") {
+    main.innerHTML = `<h2>Rapid Revision & Mistake Tracker</h2>
+      <div class="card"><strong>Mistakes (${state.mistakes.length})</strong>
+      ${state.mistakes.length ? state.mistakes.map(m => `<p>• ${m.q} → <strong>${m.correct}</strong></p>`).join("") : "<p class='muted'>No mistakes logged yet.</p>"}</div>
+      <div class="card"><strong>70/70 Answer Writing Rules</strong>
+        <ul><li><b>1M:</b> One crisp definition or full form.</li>
+        <li><b>5M:</b> Definition + 4–5 explained points + 1 example.</li>
+        <li><b>7–8M / 15M:</b> Attempt all subparts, use headings, <u>underline keywords</u>, add framework & conclusion.</li></ul>
+      </div>`;
+  } else if (state.mode === "mock") {
+    main.innerHTML = `<h2>Mock Test (Mixed 1-Mark Checks)</h2><div id="mockBox"></div>`;
+    const box = document.getElementById("mockBox");
+    let score = 0, answered = 0;
+    box.innerHTML = UNITS.slice(0, 6).map((x, idx) => `
+      <div class="card"><strong>Q${idx + 1}.</strong> ${x.check.q}
+      <div style="margin-top:8px;">${x.check.opts.map((o, oi) => `<button class="quiz-opt" data-qi="${idx}" data-oi="${oi}">${o}</button>`).join("")}</div></div>`).join("") +
+      `<div id="mockScore" class="card"><strong>Score:</strong> Answer all 6 questions above.</div>`;
+    box.querySelectorAll(".quiz-opt").forEach(btn => {
+      btn.onclick = () => {
+        const qi = parseInt(btn.dataset.qi, 10), oi = parseInt(btn.dataset.oi, 10);
+        const parent = btn.closest(".card");
+        if (parent.dataset.done) return;
+        parent.dataset.done = "1"; answered++;
+        if (oi === UNITS[qi].check.ans) { score++; btn.classList.add("correct"); }
+        else { btn.classList.add("wrong"); logMistake(UNITS[qi]); }
+        if (answered === 6) document.getElementById("mockScore").innerHTML = `<strong>Final Score: ${score} / 6</strong>`;
+      };
+    });
+  }
+  document.querySelectorAll(".tts-sentence").forEach(s => { s.onclick = () => speakFrom(parseInt(s.dataset.sidx, 10)); });
+}
+
+function logMistake(u) {
+  if (!state.mistakes.some(m => m.unitId === u.id)) {
+    state.mistakes.push({ unitId: u.id, q: u.check.q, correct: u.check.opts[u.check.ans] });
+    save(); updateHeader();
+  }
+}
+
+function wireLearnEvents(u) {
+  document.querySelectorAll(".step-btn").forEach(b => {
+    b.onclick = () => { stopTTS(); state.step = parseInt(b.dataset.step, 10); save(); render(); };
+  });
+  const vp = document.getElementById("vidPlayBtn"), vpa = document.getElementById("vidPauseBtn"), vr = document.getElementById("vidReplayBtn");
+  if (vp) vp.onclick = () => { if (!vidPlaying) startVideo(u.videoId); };
+  if (vpa) vpa.onclick = () => stopVideo();
+  if (vr) vr.onclick = () => { vidFrame = 0; startVideo(u.videoId); };
+
+  document.querySelectorAll("#checkOpts .quiz-opt").forEach(b => {
+    b.onclick = () => {
+      const oi = parseInt(b.dataset.opt, 10), fb = document.getElementById("checkFeedback");
+      if (oi === u.check.ans) { b.classList.add("correct"); fb.innerHTML = `<span style="color:var(--ok);">Correct!</span> ${u.check.why}`; }
+      else { b.classList.add("wrong"); fb.innerHTML = `<span style="color:var(--bad);">Not quite.</span> ${u.check.why}`; logMistake(u); }
+    };
+  });
+  const rev = document.getElementById("revealPractice");
+  if (rev) rev.onclick = () => document.getElementById("practiceSol").classList.toggle("hidden");
+  document.querySelectorAll(".revealPyq").forEach(b => {
+    b.onclick = () => document.getElementById(`pyqAns-${b.dataset.pidx}`).classList.toggle("hidden");
+  });
+  const fc = document.getElementById("flashcardBox");
+  if (fc) fc.onclick = () => { document.getElementById("fcFront").classList.toggle("hidden"); document.getElementById("fcBack").classList.toggle("hidden"); };
+  const cm = document.getElementById("clearOneMistake");
+  if (cm) cm.onclick = () => { state.mistakes.shift(); save(); render(); };
+  const comp = document.getElementById("completeUnitBtn");
+  if (comp) comp.onclick = () => {
+    if (!state.completed.includes(u.id)) state.completed.push(u.id);
+    if (state.unitIdx < UNITS.length - 1) state.unitIdx++;
+    state.step = 1; save(); render();
+  };
+  document.getElementById("prevStepBtn").onclick = () => {
+    stopTTS();
+    if (state.step > 1) state.step--;
+    else if (state.unitIdx > 0) { state.unitIdx--; state.step = 7; }
+    save(); render();
+  };
+  document.getElementById("nextStepBtn").onclick = () => {
+    stopTTS();
+    if (state.step < 7) state.step++;
+    else { if (!state.completed.includes(u.id)) state.completed.push(u.id); if (state.unitIdx < UNITS.length - 1) state.unitIdx++; state.step = 1; }
+    save(); render();
+  };
+}
+
+function render() {
+  updateHeader();
+  renderRoadmap();
+  renderMode();
+  document.querySelectorAll(".card").forEach(card => {
+    card.onmousemove = e => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      card.style.setProperty("--my", `${e.clientY - r.top}px`);
+    };
+  });
+}
+
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "TEXTAREA" || e.target.tagName === "INPUT") return;
+  if (e.key === "ArrowDown" && state.unitIdx < UNITS.length - 1) {
+    stopTTS(); stopVideo(); state.unitIdx++; state.step = 1; save(); render();
+  } else if (e.key === "ArrowUp" && state.unitIdx > 0) {
+    stopTTS(); stopVideo(); state.unitIdx--; state.step = 1; save(); render();
+  }
+});
+
+document.querySelectorAll("#modeTabs button").forEach(b => { b.onclick = () => { stopTTS(); state.mode = b.dataset.mode; save(); render(); }; });
+document.querySelectorAll("#depthToggle button").forEach(b => { b.onclick = () => { stopTTS(); state.depth = b.dataset.depth; save(); render(); }; });
+document.querySelectorAll("#sourceToggle button").forEach(b => { b.onclick = () => { stopTTS(); state.src = b.dataset.src; save(); render(); }; });
+document.getElementById("resetBtn").onclick = () => {
+  stopTTS(); stopVideo(); localStorage.removeItem(STORE_KEY);
+  state = { unitIdx: 0, step: 1, mode: "learn", depth: "fast", src: "simplified", completed: [], mistakes: [] };
+  render();
+};
+document.getElementById("ttsPlay").onclick = () => { if (window.speechSynthesis.paused) return window.speechSynthesis.resume(); speakFrom(0); };
+document.getElementById("ttsPause").onclick = () => {
+  if (window.speechSynthesis.speaking && !window.speechSynthesis.paused) window.speechSynthesis.pause();
+  else if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+};
+document.getElementById("ttsReplay").onclick = () => speakFrom(0);
+document.getElementById("downloadAudioBtn").onclick = () => {
+  alert("Browser Limitation: Web Speech API plays directly to speakers and cannot export MP3/WAV without a server-side TTS service. Downloading unit script instead.");
+  const u = UNITS[state.unitIdx];
+  const blob = new Blob([u.title + "\n\n" + u.simplified.join("\n")], { type: "text/plain" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `unit-${u.id}-script.txt`; a.click();
+};
+
+render();
+</script>
+</body>
+</html>
