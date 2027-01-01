@@ -43,7 +43,21 @@ export default function App() {
   const [state, setState] = useState(() => {
     try {
       const saved = localStorage.getItem(STORE_KEY);
-      if (saved) return JSON.parse(saved);
+      if (saved) {
+        const p = JSON.parse(saved);
+        const validModes = ['learn', 'practice', 'recall', 'pyq', 'revision', 'mock'];
+        return {
+          unitIdx: Number.isInteger(p?.unitIdx) && p.unitIdx >= 0 && p.unitIdx < UNITS.length ? p.unitIdx : 0,
+          step: Number.isInteger(p?.step) && p.step >= 1 && p.step <= 7 ? p.step : 1,
+          mode: validModes.includes(p?.mode) ? p.mode : 'learn',
+          depth: p?.depth === 'deep' ? 'deep' : 'fast',
+          src: p?.src === 'original' ? 'original' : 'simplified',
+          completed: Array.isArray(p?.completed) ? p.completed.filter((id) => Number.isInteger(id)) : [],
+          mistakes: Array.isArray(p?.mistakes)
+            ? p.mistakes.filter((m) => m && Number.isInteger(m.unitId) && typeof m.q === 'string' && typeof m.correct === 'string')
+            : [],
+        };
+      }
     } catch {}
     return { unitIdx: 0, step: 1, mode: 'learn', depth: 'fast', src: 'simplified', completed: [], mistakes: [] };
   });
@@ -153,10 +167,12 @@ export default function App() {
       'Browser Limitation: Built-in Web Speech API plays audio directly to speakers and cannot export MP3/WAV without a server-side TTS service. Downloading the unit script instead.'
     );
     const blob = new Blob([`${u.title}\n\n${u.simplified.join('\n')}`], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
+    a.href = url;
     a.download = `unit-${u.id}-script.txt`;
     a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
 
   return (
